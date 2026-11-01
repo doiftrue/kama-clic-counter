@@ -1,4 +1,4 @@
-<?php
+<?php /** @noinspection ForgottenDebugOutputInspection */
 
 namespace KamaClickCounter;
 
@@ -37,18 +37,23 @@ class Admin_Page {
 			return;
 		}
 
+		$is_save = isset( $_POST['save_options'] );
+		$is_reset = isset( $_POST['reset'] );
 		$_nonce = $_REQUEST['_wpnonce'] ?? '';
 
-		// save_options
-		if( isset( $_POST['save_options'] ) ){
+		if( $is_save || $is_reset ){
+			if( ! current_user_can( 'manage_options' ) ){
+				wp_die( 'You are not allowed to change KCC settings.', '', [ 'response' => 403 ] );
+			}
 			check_admin_referer( 'save_options' );
+		}
 
+		// save_options
+		if( $is_save ){
 			$this->handle_save_options();
 		}
 		// reset options
-		elseif( isset( $_POST['reset'] ) ){
-			check_admin_referer( 'save_options' );
-
+		elseif( $is_reset ){
 			plugin()->opt->reset_to_defaults();
 			$this->msg = __( 'Settings reseted to defaults', 'kama-clic-counter' );
 		}
@@ -87,6 +92,10 @@ class Admin_Page {
 		$new_options = [];
 		foreach( plugin()->opt->get_def_options() as $key => $_ ){
 			$new_options[ $key ] = $POST[ $key ] ?? plugin()->opt->$key;
+		}
+
+		if( isset( $POST['allowed_redirect_domains'] ) ){
+			$new_options['allowed_redirect_domains'] = preg_split( '/[\s,]+/u', $POST['allowed_redirect_domains'], -1, PREG_SPLIT_NO_EMPTY );
 		}
 
 		$this->msg = plugin()->opt->update_option( $new_options )
@@ -129,6 +138,7 @@ class Admin_Page {
 	 */
 	private function update_link( int $link_id, array $data ) {
 		global $wpdb;
+		( new Redirect_Domain_Approval() )->clear_cache();
 
 		if( $link_id ){
 			$query = $wpdb->update( $wpdb->kcc_clicks, $data, [ 'link_id' => $link_id ] );
@@ -155,6 +165,7 @@ class Admin_Page {
 	 */
 	private function delete_links( $array_ids = [] ): bool {
 		global $wpdb;
+		( new Redirect_Domain_Approval() )->clear_cache();
 
 		$array_ids = array_filter( array_map( 'intval', (array) $array_ids ) );
 

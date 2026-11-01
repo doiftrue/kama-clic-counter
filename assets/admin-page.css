@@ -22,3 +22,19 @@
 .kcc-table__td-history-inner::-webkit-scrollbar {
 	display: none; /* Chrome/Safari/Opera */
 }
+
+.kcc-domains{ max-width:1200px; }
+.kcc-domain-table {
+	thead th:nth-child(2){ width:110px; }
+	thead th:nth-child(3){ width:25%; }
+	th, .kcc-domain-table td{ vertical-align:top; overflow-wrap:anywhere; }
+	ul{ margin:0; }
+	li:last-child{ margin-bottom:0; }
+	code{ overflow-wrap:anywhere; }
+}
+.kcc-domain-url{ opacity:.5;
+	&:hover{ opacity:1; }
+}
+.kcc-domain-editor{ margin-top:1.5em;
+	textarea{ display:block; margin-top:8px; }
+}

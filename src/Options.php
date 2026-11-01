@@ -13,6 +13,7 @@ namespace KamaClickCounter;
  * @property-read bool   $toolbar_item
  * @property-read array  $access_roles
  * @property-read string $url_exclude_patterns
+ * @property-read array  $allowed_redirect_domains
  */
 class Options {
 
@@ -47,20 +48,22 @@ class Options {
 			.kcc_block .kcc-edit-link{ position:absolute; top:0; right:.2em; }
 			CSS,
 		// css class for links in content (if not specified, this functionality is disabled).
-		'links_class'          => 'count',
+		'links_class' => 'count',
 		// may be: '', 'in_title' or 'in_plain' (for simple links)
-		'add_hits'             => '',
-		'in_post'              => true,
+		'add_hits' => '',
+		'in_post'  => true,
 		// should we hide the link or not?
-		'hide_url'             => false,
+		'hide_url' => false,
 		// enable a widget for WordPress?
-		'widget'               => true,
+		'widget'   => true,
 		// Show a link to the stats in the admin bar?
-		'toolbar_item'         => true,
+		'toolbar_item' => true,
 		// The name of roles, other than administrator, to which control of the plugin is available.
-		'access_roles'         => [],
+		'access_roles' => [],
 		// Substrings. If the link has the specified substring, then don't count clicking on it.
-		'url_exclude_patterns' => '',
+		'url_exclude_patterns'     => '',
+		// External domains approved for automatic redirects.
+		'allowed_redirect_domains' => [],
 	];
 
 	public function __construct() {
@@ -83,6 +86,7 @@ class Options {
 		$this->options = (array) get_option( self::OPTION_NAME, [] );
 
 		foreach( $this->options as $key => $val ){
+			$val = $this->prepare_value( $key, $val );
 			$this->options[ $key ] = $this->cast_type( $key, $val );
 		}
 
@@ -98,9 +102,18 @@ class Options {
 			 * @see self::$toolbar_item
 			 * @see self::$access_roles
 			 * @see self::$url_exclude_patterns
+			 * @see self::$allowed_redirect_domains
 			 */
 			$this->options[ $key ] ??= $def_val;
 		}
+	}
+
+	private function prepare_value( string $key, $val ) {
+		if( $key === 'allowed_redirect_domains' ){
+			return preg_split( '/\s+/', $val, -1, PREG_SPLIT_NO_EMPTY );
+		}
+
+		return $val;
 	}
 
 	private function cast_type( string $key, $val ) {
@@ -116,7 +129,10 @@ class Options {
 	public function reset_to_defaults(): bool {
 		$this->options = $this->get_def_options();
 
-		return (bool) update_option( self::OPTION_NAME, $this->options );
+		$stored_options = $this->options;
+		$stored_options['allowed_redirect_domains'] = '';
+
+		return (bool) update_option( self::OPTION_NAME, $stored_options );
 	}
 
 	public function get_def_options(): array {
@@ -128,13 +144,17 @@ class Options {
 
 	public function update_option( array $new_options ): bool {
 		$new_options = $this->sanitize( $new_options );
+
+		if( isset( $new_options['allowed_redirect_domains'] ) ){
+			$new_options['allowed_redirect_domains'] = implode( "\n", $new_options['allowed_redirect_domains'] );
+		}
+
 		$up = update_option( self::OPTION_NAME, $new_options );
 		$up && $this->set_options();
 
 		return (bool) $up;
 	}
 
-	// TODO: write tests - check different types to not fatal
 	private function sanitize( array $options ): array {
 		foreach( $options as $key => & $val ){
 			is_string( $val ) && $val = trim( $val );
@@ -147,6 +167,16 @@ class Options {
 			}
 			elseif( $key === 'url_exclude_patterns' ){
 				// no sanitize... wp_kses($val, 'post');
+			}
+			elseif( $key === 'allowed_redirect_domains' ){
+				$domains = [];
+				foreach( $val as $raw_domain ){
+					$dom = Helpers::normalize_host( $raw_domain );
+					if( $dom ){
+						$domains[] = $dom;
+					}
+				}
+				$val = array_values( array_unique( $domains ) );
 			}
 			elseif( $key === 'access_roles' ){
 				$val = array_map( 'sanitize_key', (array) $val );

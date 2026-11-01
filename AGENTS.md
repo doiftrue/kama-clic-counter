@@ -14,6 +14,7 @@ Read these when they apply to the task:
 
 
 ## Coding conventions
+- Evaluate suggested changes against the purpose and responsibilities of the existing code before agreeing or implementing them. If a suggestion is questionable, explain why and propose a suitable alternative; follow the user's decision after discussing the tradeoff.
 - Prefer WordPress native APIs for hooks, options, metadata, queries, and HTTP where applicable.
 - For JavaScript that does not require OOP/classes, use an IIFE module with top-down organization: keep the entry point and high-level flow at the top, and place the implementation details in named functions below.
 - Prioritize simple, readable code for the required behavior and common, realistic use cases.
@@ -29,6 +30,10 @@ Read these when they apply to the task:
 - For Ajax Requests the Ajax-Symply plugin is used. How it works read in `public_html/wp-content/plugins/ajax-simply/docs/wp-kama-article.md`.
 
 
+
+## Redirect policy
+
+- Redirect approval checks the domain independently of the URL port. Do not restrict ports in redirect validation or domain review.
 
 ## Other notes
 - The project runs on PHP `>=7.4`. Use modern PHP features where project compatibility does not limit their use.

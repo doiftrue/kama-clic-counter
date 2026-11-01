@@ -68,6 +68,8 @@ class Plugin {
 		$this->counter = new Counter( $this->opt );
 		$this->counter->init();
 
+		( new Redirect_Domain_Approval() )->init();
+
 		// admin_bar
 		if( $this->opt->toolbar_item && $this->manage_access ){
 			add_action( 'admin_bar_menu', [ $this, '_add_toolbar_menu' ], 90 );

@@ -11,6 +11,54 @@ msgstr ""
 "PO-Revision-Date: 2025-10-26T08:11:08+05:00\n"
 "Language: \n"
 
+msgid "Allowed redirect domains"
+msgstr "Разрешённые домены для переходов"
+
+msgid "One external domain per line, without scheme, path or port. Subdomains need separate approval. The configured site domain is always allowed. Unapproved destinations show a warning with a manual link; clicks are still counted. Only HTTP and HTTPS are allowed. Approval applies to the domain regardless of port."
+msgstr "Один внешний домен на строку, без протокола, пути и порта. Поддомены разрешаются отдельно. Домен из настроенного адреса сайта разрешён всегда. Для неодобренных адресов показывается предупреждение со ссылкой для ручного перехода; клики учитываются. Допускаются только HTTP и HTTPS. Разрешение действует для домена независимо от порта."
+
+msgid "Approval permits every path on a domain. Review shorteners, shared hosting and sites that can redirect visitors elsewhere carefully. Existing domains are never approved automatically."
+msgstr "Разрешение действует на все пути домена. Внимательно проверяйте сокращатели ссылок, общедоступные хостинги и сайты, перенаправляющие посетителей дальше. Существующие домены не разрешаются автоматически."
+
+msgid "External destinations to review"
+msgstr "Внешние назначения для проверки"
+
+msgid "Found in saved content, plugin settings and existing statistics. Up to three examples per domain are shown. These are candidates, not trusted destinations. Correct or remove unwanted links at their source; deleting a statistics entry does not remove a link from content. Links supplied dynamically by themes or other plugins may need domains added manually."
+msgstr "Найдено в сохранённом контенте, настройках плагина и существующей статистике. Показано до трёх примеров на домен. Найденные назначения ещё не считаются доверенными. Исправляйте или удаляйте ненужные ссылки в источнике: удаление записи статистики не удаляет ссылку из контента. Домены ссылок, динамически создаваемых темой или другими плагинами, может потребоваться добавить вручную."
+
+msgid "No unapproved external destinations found."
+msgstr "Неподтверждённые внешние назначения не найдены."
+
+msgid "Allow all redirects to this domain"
+msgstr "Разрешить все переходы на этот домен"
+
+msgid "This domain is already allowed. Correct the URL scheme or credentials at the source."
+msgstr "Этот домен уже разрешён. Исправьте протокол или данные авторизации в исходной ссылке."
+
+msgid "Kama Click Counter: some external link destinations are blocked until you approve their domains."
+msgstr "Kama Click Counter: некоторые внешние переходы заблокированы до подтверждения доменов."
+
+msgid "Review domains"
+msgstr "Проверить домены"
+
+msgid "This link destination has not been approved yet."
+msgstr "Переход по этой ссылке пока не разрешён."
+
+msgid "Link blocked"
+msgstr "Переход заблокирован"
+
+msgid "You are not allowed to approve domains."
+msgstr "У вас нет прав для подтверждения доменов."
+
+msgid "Invalid domain."
+msgstr "Некорректный домен."
+
+msgid "You are not allowed to change these settings."
+msgstr "У вас нет прав для изменения этих настроек."
+
+msgid "Enter domain names only, without paths, schemes or ports."
+msgstr "Укажите только имена доменов, без путей, протоколов и портов."
+
 #: admin/pages/_options.php:14
 msgid "Downloads template. This code replaces the shortcode <code>[download url=\"URL\"]</code> in content:"
 msgstr "Шаблон загрузки. Этот код заменяет шорткод <code>[download url=\"URL\"]</code> в контенте:"
@@ -417,3 +465,45 @@ msgstr "Ссылка обновлена!"
 #: src/Admin_Page.php:124
 msgid "Failed to update link!"
 msgstr "Не удалось обновить ссылку!"
+
+msgid "Domains"
+msgstr "Домены"
+
+msgid "Domain"
+msgstr "Домен"
+
+msgid "Used in"
+msgstr "Где используется"
+
+msgid "Action"
+msgstr "Действие"
+
+msgid "Allow"
+msgstr "Разрешить"
+
+msgid "Allow selected domains"
+msgstr "Разрешить выбранные домены"
+
+msgid "Select all domains on this page"
+msgstr "Выбрать все домены на этой странице"
+
+msgid "Select %s"
+msgstr "Выбрать %s"
+
+msgid "About this list"
+msgstr "Об этом списке"
+
+msgid "Review domains before allowing redirects. Approval permits every path on a domain. Up to three usage examples are shown."
+msgstr "Проверьте домены перед разрешением переходов. Разрешение действует на все пути домена. Показано до трёх примеров использования."
+
+msgid "Found in existing click statistics and blocked counter requests. Ordinary URLs in content are not scanned. New domains appear after a redirect through the counter is attempted. Correct or remove unwanted links at their source; deleting a statistics entry does not remove a link from content."
+msgstr "Список составлен из существующей статистики кликов и заблокированных запросов счётчика. Обычные URL в контенте не сканируются. Новые домены появляются после попытки перехода через счётчик. Исправляйте или удаляйте ненужные ссылки в источнике: удаление записи статистики не удаляет ссылку из контента."
+
+msgid "Blocked counter request"
+msgstr "Заблокированный переход через счётчик"
+
+msgid "The automatic redirect has been blocked for security reasons. Check the link below and, if you trust it, follow it manually:"
+msgstr "Автоматический переход заблокирован по соображениям безопасности. Проверьте ссылку ниже и, если вы ей доверяете, перейдите по ней вручную:"
+
+msgid "Invalid link destination."
+msgstr "Некорректный адрес назначения."

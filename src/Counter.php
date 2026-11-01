@@ -1,4 +1,4 @@
-<?php
+<?php /** @noinspection ForgottenDebugOutputInspection */
 
 namespace KamaClickCounter;
 
@@ -393,9 +393,26 @@ class Counter {
 		}
 
 		$parsed = $this->parse_kcc_url( $_SERVER['REQUEST_URI'] );
-		$url = $parsed[ self::COUNT_KEY ];
+		$url = $parsed[ self::COUNT_KEY ] ?? '';
 		if( ! $url ){
 			return;
+		}
+
+		// Get URL to redirect to if passed ID.
+		// NOTE: Resolve IDs before validating the destination or counting.
+		if( is_numeric( $url ) ){
+			$link = $this->get_link( $url );
+			$url = $link->link_url ?? '';
+		}
+
+		$policy = new Redirect_Policy( $this->opt );
+		$dest_url = $policy->normalize_dest_url( $url );
+		if( ! $dest_url ){
+			wp_die(
+				strtr( esc_html__( 'Invalid destination URL: {URL}', 'kama-clic-counter' ), [ '{URL}' => esc_html( $dest_url ) ] ),
+				'',
+				[ 'response' => 400 ]
+			);
 		}
 
 		/// count
@@ -408,39 +425,46 @@ class Counter {
 		 * - browsers or plugins can block it
 		 * - rel="noopener noreferrer" in link can block it
 		 */
-		// $is_do_count = str_contains( $_SERVER['HTTP_REFERER'] ?? '', parse_url( get_home_url(), PHP_URL_HOST ) ); // should not be used
-		$is_do_count = true;
+		// $do_count = str_contains( $_SERVER['HTTP_REFERER'] ?? '', parse_url( get_home_url(), PHP_URL_HOST ) ); // should not be used
 
 		/**
 		 * Allows to change the count trigger logic.
 		 *
-		 * @param bool    $is_do_count  If true - do count, if false - do not count.
-		 * @param Counter $counter      The Counter instance.
+		 * @param bool    $do_count  If true - do count, if false - do not count.
+		 * @param Counter $counter   The Counter instance.
 		 */
-		if( apply_filters( 'kcc_do_count', $is_do_count, $this ) ){
+		if( apply_filters( 'kcc_do_count', true, $this ) ){
 			$this->do_count( $parsed );
 		}
 
-		/// get URL to redirect to if passed ID
-		if( is_numeric( $url ) ){
-			$link = $this->get_link( $url );
-			if( $link ){
-				$url = $link->link_url;
-			}
-			else {
-				trigger_error( sprintf( 'Error: kcc link with id %s not found.', $url ) );
+		if( ! $policy->is_url_allowed( $dest_url ) ){
+			( new Redirect_Domain_Approval() )->queue_domain_for_review( $dest_url, absint( $parsed[ self::PID_KEY ] ?? 0 ) );
 
-				return;
-			}
+			ob_start();
+			require dirname( __DIR__ ) . '/templates/blocked-redirect.php';
+			$html = ob_get_clean();
+
+			/**
+			 * Allows changing the blocked redirect warning HTML.
+			 *
+			 * @param string  $html     Rendered warning HTML.
+			 * @param string  $dest_url Validated destination URL.
+			 * @param Counter $counter  Counter instance.
+			 */
+			$html = apply_filters( 'kcc_blocked_redirect_template', $html, $dest_url, $this );
+
+			wp_die( $html, esc_html__( 'Link Redirect blocked', 'kama-clic-counter' ), [ 'response' => 403 ] );
+
+			exit; // just in case
 		}
 
 		/// redirect
 		if( headers_sent() ){
-			print "<script>location.replace('" . esc_url( $url ) . "');</script>";
+			print '<script>location.replace(' . wp_json_encode( $dest_url, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ');</script>';
 		}
 		else {
 			// not to remove spaces in such URL: '?Subject=This has spaces' // thanks to: Mark Carson
-			$esc_url = esc_url( $url, null, 'not_display' );
+			$esc_url = esc_url( $dest_url, [ 'http', 'https' ], 'not_display' );
 			wp_redirect( $esc_url, 303 );
 		}
 
@@ -459,12 +483,12 @@ class Counter {
 	 */
 	public function parse_kcc_url( string $kcc_url ): array {
 		preg_match( '/\?(.+)$/', $kcc_url, $m ); // get kcc url query args
-		$kcc_query = $m[1]; // parse_url( $kcc_url, PHP_URL_QUERY );
+		$kcc_query = $m[1] ?? ''; // parse_url( $kcc_url, PHP_URL_QUERY );
 
 		// cut URL from $query, because - there could be query args (&) that is why cut it
 		$split = preg_split( '/[&?]?' . self::COUNT_KEY . '=/', $kcc_query );
 		$query = $split[0];
-		$url = self::replace_url_placeholders( $split[1] ); // can be base64 encoded
+		$url = self::replace_url_placeholders( $split[1] ?? '' ); // can be base64 encoded
 
 		if( ! $url ){
 			return [];
@@ -476,12 +500,12 @@ class Counter {
 		$url = preg_replace( '/#.*$/', '', $url ); // delete #anchor
 
 		// if begin with single '/' add home_url()
-		if( $url[0] === '/' && $url[1] !== '/' ){
+		if( str_starts_with( $url, '/' ) && ! str_starts_with( $url, '//' ) ){
 			$url = rtrim( home_url(), '/' ) . $url;
 		}
 
 		// remove http, https protocol if it's the current site url
-		if( strpos( $url, $_SERVER['HTTP_HOST'] ) ){
+		if( wp_parse_url( $url, PHP_URL_HOST ) === wp_parse_url( home_url(), PHP_URL_HOST ) ){
 			$url = self::del_http_protocol( $url );
 		}
 

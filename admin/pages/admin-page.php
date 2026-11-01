@@ -7,7 +7,7 @@ defined( 'ABSPATH' ) || exit;
 $subpage = $_GET['subpage'] ?? '';
 $edit_link_id = (int) ( $_GET['edit_link'] ?? 0 );
 ?>
-<style>
+<style id="kcc-admin-page-css">
 	<?= file_get_contents( plugin()->dir . '/assets/admin-page.css' ) ?>
 </style>
 
@@ -23,6 +23,9 @@ $edit_link_id = (int) ( $_GET['edit_link'] ?? 0 );
 
 	if( 'settings' === $subpage && plugin()->admin_access ){
 		require plugin()->dir . '/admin/pages/_options.php';
+	}
+	elseif( 'domains' === $subpage && plugin()->admin_access ){
+		require plugin()->dir . '/admin/pages/_domains.php';
 	}
 	elseif( $edit_link_id ){
 		require plugin()->dir . '/admin/pages/_edit-link.php';

@@ -6,6 +6,17 @@ use PHPUnit\Framework\TestCase;
 
 class Helpers__Test extends TestCase {
 
+	/** @covers Helpers::normalize_host */
+	public function test__normalize_host(): void {
+		$this->assertSame( '192.0.2.1', Helpers::normalize_host( '192.0.2.1' ) );
+		$this->assertSame( 'example.com', Helpers::normalize_host( ' EXAMPLE.COM. ' ) );
+		$this->assertSame( 'xn--e1afmkfd.xn--p1ai', Helpers::normalize_host( 'пример.рф' ) );
+		foreach( [ '*.example.com', 'https://example.com', 'example.com/path', 'example.com:443', 'example..com', '-example.com', 'example-.com', '1', 'localhost', '123.456', '999.1.2.3', 'example.123', '' ] as $host ){
+			$this->assertSame( '', Helpers::normalize_host( $host ) );
+		}
+	}
+
+
 	/**
 	 * @covers Helpers::calc_clicks_per_day()
 	 */

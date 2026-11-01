@@ -4,6 +4,36 @@ namespace KamaClickCounter;
 
 class Helpers {
 
+	public static function normalize_host( string $host ): string {
+		$host = strtolower( rtrim( trim( $host ), '.' ) );
+
+		if( preg_match( '/[^\x00-\x7f]/', $host ) ){
+			$host = ( new libs\idna_convert() )->encode( $host );
+		}
+
+		if( ! $host || strlen( $host ) > 253 || ! preg_match( '/^[a-z0-9]+(?:[a-z0-9.-]*[a-z0-9])?$/D', $host ) ){
+			return '';
+		}
+
+		if( filter_var( $host, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 ) ){
+			return $host;
+		}
+
+		// External domains need a full hostname with a nonnumeric top-level label.
+		if( ! preg_match( '/\.(?:[a-z]{2,}|xn--[a-z0-9-]+)$/D', $host ) ){
+			return '';
+		}
+
+		foreach( explode( '.', $host ) as $label ){
+			if( $label === '' || strlen( $label ) > 63 || $label[0] === '-' || substr( $label, -1 ) === '-' ){
+				return '';
+			}
+		}
+
+		return $host;
+	}
+
+
 	/**
 	 * @param string $message  HTML.
 	 * @param string $type     One of: success|error|warning|info.
