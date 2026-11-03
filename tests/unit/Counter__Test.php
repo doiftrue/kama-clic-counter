@@ -223,7 +223,7 @@ class Counter__Test extends KCCTestCase {
 	private function make_counter( Options $options ): Counter {
 		$plugin = ( new ReflectionClass( Plugin::class ) )->newInstanceWithoutConstructor();
 		$policy = new Redirect_Policy( $options );
-		return new Counter( $options, $plugin, new Month_Clicks_Updater(), new Redirect_Domain_Review( $options, $policy ), $policy );
+		return new Counter( $options, $plugin, new Month_Clicks_Updater(), $policy );
 	}
 
 }

@@ -32,6 +32,7 @@ function do_the_uninstall(): void {
 	$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}kcc_clicks" );
 	delete_option( 'widget_kcc_widget' );
 	delete_option( Options::OPTION_NAME );
+	delete_option( Options::DOMAIN_RULES_OPTION );
 	delete_option( Upgrader::OPTION_NAME );
 	delete_option( Month_Clicks_Updater::OPTION_NAME );
 }

@@ -24,17 +24,22 @@
 }
 
 .kcc-domains{ max-width:1200px; }
+.kcc-domain-status-list{ list-style:disc; padding-left:20px; }
+.kcc-domains summary{ cursor:pointer; }
+.kcc-domains .subsubsub a{ display:inline-block; margin-right:12px; }
 .kcc-domain-table {
-	thead th:nth-child(2){ width:110px; }
-	thead th:nth-child(3){ width:25%; }
+	thead th:nth-child(1){ width:110px; }
+	thead th:nth-child(2){ width:25%; }
+	thead th:nth-child(3){ width:180px; }
 	th, .kcc-domain-table td{ vertical-align:top; overflow-wrap:anywhere; }
 	ul{ margin:0; }
 	li:last-child{ margin-bottom:0; }
 	code{ overflow-wrap:anywhere; }
 }
+.kcc-domain-status--allowed{ color:#008a20; }
+.kcc-domain-status--denied{ color:#946000; }
+.kcc-domain-status--pending{ color:#b32d2e; }
+.kcc-domain-sources{ max-height:10em; overflow-y:auto; }
 .kcc-domain-url{ opacity:.5;
 	&:hover{ opacity:1; }
-}
-.kcc-domain-editor{ margin-top:1.5em;
-	textarea{ display:block; margin-top:8px; }
 }

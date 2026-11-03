@@ -107,9 +107,15 @@ class Plugin {
 	}
 
 	public function _add_toolbar_menu( $toolbar ): void {
+		$title = 'Click Counter';
+		if( $this->admin_access ){
+			$count = count( container()->get( Redirect_Domain_Review::class )->pending() );
+			$title .= ' ' . Admin\Redirect_Domain_Approval::domain_badge( $count );
+		}
+
 		$toolbar->add_menu( [
 			'id'    => 'kcc',
-			'title' => 'Click Counter',
+			'title' => $title,
 			'href'  => admin_url( 'admin.php?page=' . $this->slug ),
 		] );
 	}

@@ -4,6 +4,17 @@ namespace KamaClickCounter;
 
 class Helpers {
 
+	public static function get_home_domain(): string {
+		static $domains = [];
+
+		$site_id = get_current_blog_id();
+		if( ! isset( $domains[ $site_id ] ) ){
+			$domains[ $site_id ] = self::normalize_host( wp_parse_url( home_url(), PHP_URL_HOST ) );
+		}
+
+		return $domains[ $site_id ];
+	}
+
 	public static function normalize_host( string $host ): string {
 		$host = strtolower( rtrim( trim( $host ), '.' ) );
 

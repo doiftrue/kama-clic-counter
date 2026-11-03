@@ -3,7 +3,7 @@
 namespace KamaClickCounter;
 
 /**
- * Reviews destinations from statistics and blocked counter requests.
+ * Reviews destinations from click statistics and saved decisions.
  */
 class Redirect_Domain_Review {
 
@@ -19,8 +19,7 @@ class Redirect_Domain_Review {
 	}
 
 
-	private const CACHE_KEY = 'kcc_domain_review_v2';
-	private const QUEUE_OPTION = 'kcc_pending_domains';
+	private const CACHE_KEY = 'kcc_domain_review_v6';
 
 	public function init(): void {
 		add_action( 'updated_option', [ $this, '_option_updated' ], 10, 1 );
@@ -32,60 +31,49 @@ class Redirect_Domain_Review {
 	}
 
 	public function _option_updated( string $name ): void {
-		if( in_array( $name, [ Options::OPTION_NAME, 'home' ], true ) ){
+		if( $name === 'home' ){
 			$this->clear_cache();
 		}
 	}
 
 	public function approve( array $domains ): bool {
-		$options = $this->options->get_raw_options();
-		$options['allowed_redirect_domains'] = array_merge( $this->options->allowed_redirect_domains, $domains );
-		$this->options->update_option( $options );
-		$this->clear_cache();
-		$saved = ( new Options() )->allowed_redirect_domains;
-		return ! array_diff( $domains, $saved );
+		return $this->set_status( $domains, 'allowed' );
 	}
 
-	/** Keep a bounded sample of blocked redirects for domain review. */
-	public function queue_domain_for_review( string $url, int $post_id = 0 ): void {
-		$policy = $this->policy;
-		$url = $policy->absolute_url( $url );
-		$host = $policy->get_url_domain( $url );
-
-		if( ! $host || ! $policy->domain_needs_review( $host ) ){
-			return;
+	public function set_status( array $domains, string $status ): bool {
+		$decisions = $this->options->redirect_domain_rules;
+		foreach( $domains as $domain ){
+			$decisions[ $domain ] = $status;
 		}
-
-		$queue = get_option( self::QUEUE_OPTION, [] );
-
-		// Drop approved domains so they no longer occupy queue slots.
-		foreach( $queue as $domain => $sources ){
-			if( ! $policy->domain_needs_review( $domain ) ){
-				unset( $queue[ $domain ] );
+		$this->options->update_option( [ 'redirect_domain_rules' => $decisions ] );
+		$policy = new Redirect_Policy( new Options() );
+		foreach( $domains as $domain ){
+			if( $policy->domain_status( $domain ) !== $status ){
+				return false;
 			}
 		}
-
-		if( ( ! isset( $queue[ $host ] ) && count( $queue ) >= 200 )
-			|| count( $queue[ $host ] ?? [] ) >= 3
-			|| in_array( $url, array_column( $queue[ $host ] ?? [], 'url' ), true ) ){
-			return;
-		}
-
-		$queue[ $host ] = $queue[ $host ] ?? [];
-		if( strlen( $url ) <= 2048 ){
-			$queue[ $host ][] = [
-				'url' => $url,
-				'post_id' => $post_id,
-				'label' => $post_id ? '#' . $post_id : __( 'Blocked counter request', 'kama-clic-counter' ),
-			];
-		}
-
-		update_option( self::QUEUE_OPTION, $queue, false );
-		$this->clear_cache();
+		return true;
 	}
 
-	/** Group unknown domains with a bounded sample of their sources. */
+	/** Domains still awaiting a decision. */
 	public function pending(): array {
+		return array_filter( $this->all(), fn( $sources, $domain ) => $this->policy->domain_needs_review( $domain ), ARRAY_FILTER_USE_BOTH );
+	}
+
+	/** All known external domains with up to three usage examples each. */
+	public function all(): array {
+		$domains = $this->link_domains();
+		foreach( array_keys( $this->options->redirect_domain_rules ) as $domain ){
+			if( $domain !== Helpers::get_home_domain() ){
+				$domains[ $domain ] = $domains[ $domain ] ?? [];
+			}
+		}
+		ksort( $domains );
+
+		return $domains;
+	}
+
+	private function link_domains(): array {
 		global $wpdb;
 
 		$cached = get_transient( self::CACHE_KEY );
@@ -98,7 +86,7 @@ class Redirect_Domain_Review {
 		$collect = function( string $url, array $source ) use ( & $pending, $policy ): void {
 			$url = html_entity_decode( $url, ENT_QUOTES, 'UTF-8' );
 			$host = $policy->get_url_domain( $url );
-			if( ! $host || ! $policy->domain_needs_review( $host ) ){
+			if( ! $host || $host === Helpers::get_home_domain() ){
 				return;
 			}
 
@@ -122,18 +110,7 @@ class Redirect_Domain_Review {
 			}
 		} while( count( $links ) === 200 );
 
-		foreach( get_option( self::QUEUE_OPTION, [] ) as $host => $sources ){
-			if( ! $policy->domain_needs_review( $host ) ){
-				continue;
-			}
-			$pending[ $host ] = $pending[ $host ] ?? [];
-			foreach( $sources as $source ){
-				$collect( $source['url'], $source );
-			}
-		}
-
-		ksort( $pending );
-		set_transient( self::CACHE_KEY, $pending, 5 * MINUTE_IN_SECONDS );
+		set_transient( self::CACHE_KEY, $pending, DAY_IN_SECONDS );
 
 		return $pending;
 	}

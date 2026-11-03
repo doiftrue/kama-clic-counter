@@ -10,7 +10,7 @@ class Redirect_Policy__Test extends KCCTestCase {
 	 * @covers Helpers::normalize_host
 	 */
 	public function test__is_url_allowed(): void {
-		\WP_Mock::userFunction( 'get_option' )->andReturn( [ 'allowed_redirect_domains' => "example.com\nxn--e1afmkfd.xn--p1ai" ] );
+		\WP_Mock::userFunction( 'get_option', [ 'return' => static function( $name ) { return $name === Options::DOMAIN_RULES_OPTION ? [ 'example.com' => 'allowed', 'xn--e1afmkfd.xn--p1ai' => 'allowed' ] : []; } ] );
 		$policy = new Redirect_Policy( new Options() );
 		foreach( [
 			'https://example.com/file?x=1&y=2' => 'https://example.com/file?x=1&y=2',
@@ -41,6 +41,20 @@ class Redirect_Policy__Test extends KCCTestCase {
 	}
 
 
+	/** @covers Redirect_Policy::domain_status */
+	public function test__domain_status__denied_is_reviewed_but_never_allowed(): void {
+		\WP_Mock::userFunction( 'get_option', [ 'return' => static function( $name ) { return $name === Options::DOMAIN_RULES_OPTION ? [ 'trusted.example' => 'allowed', 'denied.example' => 'denied', 'conflict.example' => 'denied', 'kcc.loc' => 'denied' ] : []; } ] );
+		$policy = new Redirect_Policy( new Options() );
+		foreach( [ 'denied.example', 'conflict.example' ] as $domain ){
+			$this->assertSame( 'denied', $policy->domain_status( $domain ) );
+			$this->assertFalse( $policy->domain_needs_review( $domain ) );
+			$this->assertFalse( $policy->is_url_allowed( 'https://' . $domain . ':8443/file' ) );
+		}
+		$this->assertTrue( $policy->is_url_allowed( 'https://kcc.loc:8080/' ) );
+		$this->assertTrue( $policy->is_url_allowed( 'https://trusted.example/' ) );
+		$this->assertTrue( $policy->domain_needs_review( 'unknown.example' ) );
+	}
+
 	/** @covers Counter::_redirect */
 	public function test__redirect__unapproved_counts_before_warning(): void {
 		\WP_Mock::userFunction( 'get_option' )->andReturn( [] );
@@ -49,13 +63,6 @@ class Redirect_Policy__Test extends KCCTestCase {
 		$container->set( Plugin::class, $plugin );
 		$container->set( Options::class, new Options() );
 		\WP_Mock::userFunction( __NAMESPACE__ . '\\container' )->andReturn( $container );
-		\WP_Mock::userFunction( 'update_option', [
-			'args' => [ 'kcc_pending_domains', [ 'attacker.example' => [ [
-				'url' => 'https://attacker.example/phishing', 'post_id' => 0, 'label' => 'Blocked counter request',
-			] ] ], false ],
-			'times' => 1, 'return' => true,
-		] );
-		\WP_Mock::userFunction( 'delete_transient', [ 'args' => [ 'kcc_domain_review_v2' ], 'times' => 1 ] );
 		add_filter( 'kcc_blocked_redirect_template', function( $html, $url, $counter ) {
 			$this->assertStringContainsString( '<a href="https://attacker.example/phishing"', $html );
 			$this->assertSame( 'https://attacker.example/phishing', $url );
@@ -97,13 +104,6 @@ class Redirect_Policy__Test extends KCCTestCase {
 		$container->set( Plugin::class, $plugin );
 		$container->set( Options::class, new Options() );
 		\WP_Mock::userFunction( __NAMESPACE__ . '\\container' )->andReturn( $container );
-		\WP_Mock::userFunction( 'update_option', [
-			'args' => [ 'kcc_pending_domains', [ 'attacker.example' => [ [
-				'url' => 'http://attacker.example/phishing', 'post_id' => 0, 'label' => 'Blocked counter request',
-			] ] ], false ],
-			'times' => 1, 'return' => true,
-		] );
-		\WP_Mock::userFunction( 'delete_transient', [ 'args' => [ 'kcc_domain_review_v2' ], 'times' => 1 ] );
 		\WP_Mock::userFunction( 'wp_die', [ 'times' => 1, 'return' => function( $message ) {
 			$this->assertStringContainsString( '<a href="http://attacker.example/phishing"', $message );
 			throw new \RuntimeException( 'blocked ID' );
@@ -169,7 +169,7 @@ class Redirect_Policy__Test extends KCCTestCase {
 		$options = new Options();
 		$plugin = ( new \ReflectionClass( Plugin::class ) )->newInstanceWithoutConstructor();
 		$policy = new Redirect_Policy( $options );
-		return [ $options, $plugin, new Month_Clicks_Updater(), new Redirect_Domain_Review( $options, $policy ), $policy ];
+		return [ $options, $plugin, new Month_Clicks_Updater(), $policy ];
 	}
 
 }

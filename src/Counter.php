@@ -17,20 +17,17 @@ class Counter {
 
 	private Plugin $plugin;
 	private Month_Clicks_Updater $month_updater;
-	private Redirect_Domain_Review $review;
 	private Redirect_Policy $policy;
 
 	public function __construct(
 		Options $options,
 		Plugin $plugin,
 		Month_Clicks_Updater $month_updater,
-		Redirect_Domain_Review $review,
 		Redirect_Policy $policy
 	) {
 		$this->opt = $options;
 		$this->plugin = $plugin;
 		$this->month_updater = $month_updater;
-		$this->review = $review;
 		$this->policy = $policy;
 	}
 
@@ -453,8 +450,6 @@ class Counter {
 		}
 
 		if( ! $policy->is_url_allowed( $dest_url ) ){
-			$this->review->queue_domain_for_review( $dest_url, absint( $parsed[ self::PID_KEY ] ?? 0 ) );
-
 			ob_start();
 			require dirname( __DIR__ ) . '/templates/blocked-redirect.php';
 			$html = ob_get_clean();

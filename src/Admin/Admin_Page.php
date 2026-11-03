@@ -35,10 +35,18 @@ class Admin_Page {
 			return;
 		}
 
+		$menu_title = 'Click Counter';
+		if( $this->plugin->admin_access ){
+			if( ( $_GET['page'] ?? '' ) === $this->plugin->slug && ( $_GET['subpage'] ?? '' ) === 'domains' ){
+				$this->review->clear_cache();
+			}
+			$menu_title .= ' ' . Redirect_Domain_Approval::domain_badge( count( $this->review->pending() ) );
+		}
+
 		// open to everyone, it shouldn't come here if you can't access!
 		$hookname = add_options_page(
 			'Kama Click Counter',
-			'Kama Click Counter',
+			$menu_title,
 			'read',
 			$this->plugin->slug,
 			fn() => include $this->plugin->dir . '/admin/pages/admin-page.php'
@@ -110,9 +118,6 @@ class Admin_Page {
 			$new_options[ $key ] = $POST[ $key ] ?? $this->options->$key;
 		}
 
-		if( isset( $POST['allowed_redirect_domains'] ) ){
-			$new_options['allowed_redirect_domains'] = preg_split( '/[\s,]+/u', $POST['allowed_redirect_domains'], -1, PREG_SPLIT_NO_EMPTY );
-		}
 
 		$this->msg = $this->options->update_option( $new_options )
 			? __( 'Settings updated.', 'kama-clic-counter' )

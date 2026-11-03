@@ -4,17 +4,61 @@ namespace KamaClickCounter;
 
 class Redirect_Domain_Review__Test extends KCCTestCase {
 
+	/** @covers Redirect_Domain_Review::set_status */
+	public function test__set_status__changes_decision(): void {
+		$stored = [ 'move.example' => 'allowed' ];
+		\WP_Mock::userFunction( 'get_option', [
+			'return' => static function( $name ) use ( & $stored ) { return $name === Options::DOMAIN_RULES_OPTION ? $stored : []; },
+		] );
+		\WP_Mock::userFunction( 'update_option', [
+			'times' => 2,
+			'return' => static function( $key, $value ) use ( & $stored ) { $stored = $value; return true; },
+		] );
+		$options = new Options();
+		$policy = new Redirect_Policy( $options );
+		$review = new Redirect_Domain_Review( $options, $policy );
+		foreach( [ 'denied', 'allowed' ] as $status ){
+			$this->assertTrue( $review->set_status( [ 'move.example' ], $status ) );
+			$this->assertSame( $status, $policy->domain_status( 'move.example' ) );
+			$this->assertSame( [ 'move.example' => $status ], $stored );
+		}
+	}
+
+	/** @covers Redirect_Domain_Review::all */
+	public function test__all__combines_cached_links_with_current_rules(): void {
+		$stored = [];
+		\WP_Mock::userFunction( 'get_option', [
+			'return' => static function( $name ) use ( & $stored ) { return $name === Options::DOMAIN_RULES_OPTION ? $stored : []; },
+		] );
+		\WP_Mock::userFunction( 'update_option', [
+			'return' => static function( $key, $value ) use ( & $stored ) { $stored = $value; return true; },
+		] );
+		$sources = [ 'link.example' => [ [ 'url' => 'https://link.example/', 'label' => '#1' ] ] ];
+		\WP_Mock::userFunction( 'get_transient', [ 'return' => $sources ] );
+		$options = new Options();
+		$policy = new Redirect_Policy( $options );
+		$review = new Redirect_Domain_Review( $options, $policy );
+
+		$this->assertSame( [ 'link.example' ], array_keys( $review->pending() ) );
+		$this->assertTrue( $review->set_status( [ 'link.example', 'saved.example' ], 'denied' ) );
+		$this->assertSame( $sources + [ 'saved.example' => [] ], $review->all() );
+		$this->assertSame( [], $review->pending() );
+	}
+
 	/** @covers Redirect_Domain_Review::pending */
 	public function test__pending__ignores_untracked_content_urls(): void {
 		$plugin = ( new \ReflectionClass( Plugin::class ) )->newInstanceWithoutConstructor();
-		\WP_Mock::userFunction( 'get_option', [ 'args' => [ Options::OPTION_NAME, [] ], 'return' => [ 'allowed_redirect_domains' => 'trusted.example' ] ] );
-		\WP_Mock::userFunction( 'get_option', [ 'args' => [ 'kcc_pending_domains', [] ], 'return' => [ 'long.example' => [], 'trusted.example' => [], 'clicked.example' => [ [ 'url' => 'https://clicked.example/file', 'label' => 'Blocked request', 'post_id' => 0 ] ] ] ] );
+		\WP_Mock::userFunction( 'get_option', [ 'args' => [ Options::DOMAIN_RULES_OPTION, [] ], 'return' => [ 'trusted.example' => 'allowed', 'downloads.example' => 'denied', 'saved.example' => 'allowed' ] ] );
+		\WP_Mock::userFunction( 'get_option', [ 'args' => [ Options::OPTION_NAME, [] ], 'return' => [] ] );
 		$container = new Container();
 		$container->set( Plugin::class, $plugin );
 		$container->set( Options::class, new Options() );
 		\WP_Mock::userFunction( __NAMESPACE__ . '\\container' )->andReturn( $container );
 		\WP_Mock::userFunction( 'get_transient' )->andReturn( false );
-		\WP_Mock::userFunction( 'set_transient' )->andReturn( true );
+		\WP_Mock::userFunction( 'set_transient', [ 'return' => function( $key, $value, $expiration ) {
+			$this->assertSame( DAY_IN_SECONDS, $expiration );
+			return true;
+		} ] );
 		$old_wpdb = $GLOBALS['wpdb'] ?? null;
 		$GLOBALS['wpdb'] = new class {
 			public string $posts = 'wp_posts';
@@ -35,47 +79,12 @@ class Redirect_Domain_Review__Test extends KCCTestCase {
 			}
 		};
 		try {
-			$this->assertSame( [ 'clicked.example', 'customport.example', 'downloads.example', 'long.example' ], array_keys( ( $container->get( Redirect_Domain_Review::class ) )->pending() ) );
+			$this->assertSame( [ 'customport.example' ], array_keys( ( $container->get( Redirect_Domain_Review::class ) )->pending() ) );
+			$this->assertSame( [ 'customport.example', 'downloads.example', 'saved.example', 'trusted.example' ], array_keys( $container->get( Redirect_Domain_Review::class )->all() ) );
 		}
 		finally {
 			$GLOBALS['wpdb'] = $old_wpdb;
 		}
-	}
-
-	/** @covers Redirect_Domain_Review::queue_domain_for_review */
-	public function test__queue_domain_for_review__ignores_invalid_destinations(): void {
-		\WP_Mock::userFunction( 'get_option' )->andReturn( [] );
-		$plugin = ( new \ReflectionClass( Plugin::class ) )->newInstanceWithoutConstructor();
-		$container = new Container();
-		$container->set( Plugin::class, $plugin );
-		$container->set( Options::class, new Options() );
-		\WP_Mock::userFunction( __NAMESPACE__ . '\\container' )->andReturn( $container );
-		\WP_Mock::userFunction( 'update_option', [ 'times' => 0 ] );
-		$review = $container->get( Redirect_Domain_Review::class );
-		foreach( [ 'http://1', 'http://123.456', 'http://localhost', 'ftp://files.example/file', 'https://user@files.example/file' ] as $url ){
-			$review->queue_domain_for_review( $url );
-		}
-		$this->assertTrue( true );
-	}
-
-	/** @covers Redirect_Domain_Review::queue_domain_for_review */
-	public function test__queue_domain_for_review__keeps_domain_without_long_url(): void {
-		\WP_Mock::userFunction( 'get_option' )->andReturn( [] );
-		$plugin = ( new \ReflectionClass( Plugin::class ) )->newInstanceWithoutConstructor();
-		$container = new Container();
-		$container->set( Plugin::class, $plugin );
-		$container->set( Options::class, new Options() );
-		\WP_Mock::userFunction( __NAMESPACE__ . '\\container' )->andReturn( $container );
-		\WP_Mock::userFunction( 'update_option', [
-			'args' => [ 'kcc_pending_domains', [ 'long.example' => [] ], false ],
-			'times' => 1,
-			'return' => function( $name, $queue ) {
-				$this->assertSame( [ 'long.example' => [] ], $queue );
-				return true;
-			},
-		] );
-		\WP_Mock::userFunction( 'delete_transient', [ 'args' => [ 'kcc_domain_review_v2' ], 'times' => 1 ] );
-		( $container->get( Redirect_Domain_Review::class ) )->queue_domain_for_review( 'https://long.example/' . str_repeat( 'a', 2048 ) );
 	}
 
 	/**
@@ -83,9 +92,9 @@ class Redirect_Domain_Review__Test extends KCCTestCase {
 	 * @covers Redirect_Domain_Review::clear_cache
 	 */
 	public function test__option_updated__invalidates_review(): void {
-		\WP_Mock::userFunction( 'delete_transient', [ 'args' => [ 'kcc_domain_review_v2' ], 'times' => 2 ] );
+		\WP_Mock::userFunction( 'delete_transient', [ 'args' => [ 'kcc_domain_review_v6' ], 'times' => 1 ] );
 		$review = new Redirect_Domain_Review( $this->createMock( Options::class ), $this->createMock( Redirect_Policy::class ) );
-		$review->_option_updated( Options::OPTION_NAME );
+		$review->_option_updated( Options::DOMAIN_RULES_OPTION );
 		$review->_option_updated( 'home' );
 		$review->_option_updated( 'unrelated_option' );
 		$this->assertTrue( true );

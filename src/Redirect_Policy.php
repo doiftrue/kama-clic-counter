@@ -13,15 +13,19 @@ class Redirect_Policy {
 	public function is_url_allowed( string $url ): bool {
 		$domain = $this->get_url_domain( $url );
 
-		return $domain && ! $this->domain_needs_review( $domain );
+		return $domain && $this->domain_status( $domain ) === 'allowed';
 	}
 
-	/** Whether a normalized domain is external and unapproved. */
-	public function domain_needs_review( string $domain ): bool {
-		$allowed = $this->options->allowed_redirect_domains;
-		$allowed[] = Helpers::normalize_host( wp_parse_url( home_url(), PHP_URL_HOST ) );
+	public function domain_status( string $domain ): string {
+		if( $domain === Helpers::get_home_domain() ){
+			return 'allowed';
+		}
 
-		return ! in_array( $domain, $allowed, true );
+		return $this->options->redirect_domain_rules[ $domain ] ?? 'pending';
+	}
+
+	public function domain_needs_review( string $domain ): bool {
+		return $this->domain_status( $domain ) === 'pending';
 	}
 
 	/** Returns a valid HTTP(S) destination regardless of domain approval. */

@@ -2,6 +2,7 @@
 namespace KamaClickCounter;
 
 use KamaClickCounter\Admin\Admin;
+use KamaClickCounter\Admin\Redirect_Domain_Approval;
 
 /**
  * @var Plugin $plugin
@@ -30,7 +31,7 @@ $settings_link = sprintf( '<a class="nav-tab %s" href="%s">%s</a>',
 	<br><br>
 
 	<a class="nav-tab <?= ( ( ! $subpage && ! $edit_link ) ? 'nav-tab-active' : '' ) ?>" href="<?= $admin->admin_page_url() ?>">
-		<?= __( 'List', 'kama-clic-counter' ) ?>
+		<?= __( 'Links List', 'kama-clic-counter' ) ?>
 	</a>
 
 	<?= $plugin->admin_access ? $settings_link : '' ?>
@@ -39,7 +40,7 @@ $settings_link = sprintf( '<a class="nav-tab %s" href="%s">%s</a>',
 		<a
 			class="nav-tab <?= $subpage === 'domains' ? 'nav-tab-active' : '' ?>"
 			href="<?= esc_url( $admin->admin_page_url( [ 'subpage' => 'domains' ] ) ) ?>"
-		><?= esc_html__( 'Domains', 'kama-clic-counter' ) ?></a>
+		><?= esc_html__( 'External Domains', 'kama-clic-counter' ) ?> <?= Redirect_Domain_Approval::domain_badge( count( container()->get( Redirect_Domain_Review::class )->pending() ) ) ?></a>
 	<?php } ?>
 
 	<?= $edit_link ?>

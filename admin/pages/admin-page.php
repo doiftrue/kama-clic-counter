@@ -15,7 +15,7 @@ $admin = container()->get( Admin::class );
 $options = container()->get( Options::class );
 ?>
 <style id="kcc-admin-page-css">
-	<?= file_get_contents( $plugin->dir . '/assets/admin-page.css' ) ?>
+	<?= file_get_contents( "$plugin->dir/admin/page.css" ) ?>
 </style>
 
 <div class="wrap">
@@ -33,6 +33,7 @@ $options = container()->get( Options::class );
 	}
 	elseif( 'domains' === $subpage && $plugin->admin_access ){
 		$review = container()->get( Redirect_Domain_Review::class );
+		$policy = container()->get( Redirect_Policy::class );
 		require "$plugin->dir/admin/pages/_domains.php";
 	}
 	elseif( $edit_link_id ){

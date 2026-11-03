@@ -13,13 +13,15 @@ namespace KamaClickCounter;
  * @property-read bool   $toolbar_item
  * @property-read array  $access_roles
  * @property-read string $url_exclude_patterns
- * @property-read array  $allowed_redirect_domains
+ * @property-read array  $redirect_domain_rules
  */
 class Options {
 
 	public const OPTION_NAME = 'kcc_options';
+	public const DOMAIN_RULES_OPTION = 'kcc_redirect_domain_rules';
 
 	private array $options;
+	private array $redirect_domain_rules;
 
 	private array $default_options = [
 		// download block template
@@ -62,8 +64,6 @@ class Options {
 		'access_roles' => [],
 		// Substrings. If the link has the specified substring, then don't count clicking on it.
 		'url_exclude_patterns'     => '',
-		// External domains approved for automatic redirects.
-		'allowed_redirect_domains' => [],
 	];
 
 	public function __construct() {
@@ -71,6 +71,9 @@ class Options {
 	}
 
 	public function __get( $name ) {
+		if( $name === 'redirect_domain_rules' ){
+			return $this->redirect_domain_rules;
+		}
 		return $this->options[ $name ] ?? null;
 	}
 
@@ -79,14 +82,16 @@ class Options {
 	}
 
 	public function __isset( $name ) {
+		if( $name === 'redirect_domain_rules' ){
+			return true;
+		}
 		return isset( $this->options[ $name ] );
 	}
 
 	public function set_options(): void {
-		$this->options = (array) get_option( self::OPTION_NAME, [] );
+		$this->options = $this->get_raw_options();
 
 		foreach( $this->options as $key => $val ){
-			$val = $this->prepare_value( $key, $val );
 			$this->options[ $key ] = $this->cast_type( $key, $val );
 		}
 
@@ -102,18 +107,11 @@ class Options {
 			 * @see self::$toolbar_item
 			 * @see self::$access_roles
 			 * @see self::$url_exclude_patterns
-			 * @see self::$allowed_redirect_domains
 			 */
 			$this->options[ $key ] ??= $def_val;
 		}
-	}
 
-	private function prepare_value( string $key, $val ) {
-		if( $key === 'allowed_redirect_domains' ){
-			return preg_split( '/\s+/', $val, -1, PREG_SPLIT_NO_EMPTY );
-		}
-
-		return $val;
+		$this->redirect_domain_rules = (array) get_option( self::DOMAIN_RULES_OPTION, [] );
 	}
 
 	private function cast_type( string $key, $val ) {
@@ -123,16 +121,15 @@ class Options {
 	}
 
 	public function get_raw_options(): array {
-		return (array) get_option( self::OPTION_NAME, [] );
+		return array_intersect_key( (array) get_option( self::OPTION_NAME, [] ), $this->default_options );
 	}
 
 	public function reset_to_defaults(): bool {
-		$this->options = $this->get_def_options();
+		$options = $this->get_def_options();
+		$updated = update_option( self::OPTION_NAME, $options );
+		$this->set_options();
 
-		$stored_options = $this->options;
-		$stored_options['allowed_redirect_domains'] = '';
-
-		return (bool) update_option( self::OPTION_NAME, $stored_options );
+		return (bool) $updated;
 	}
 
 	public function get_def_options(): array {
@@ -143,16 +140,32 @@ class Options {
 	}
 
 	public function update_option( array $new_options ): bool {
-		$new_options = $this->sanitize( $new_options );
+		$up = false;
 
-		if( isset( $new_options['allowed_redirect_domains'] ) ){
-			$new_options['allowed_redirect_domains'] = implode( "\n", $new_options['allowed_redirect_domains'] );
+		if( isset( $new_options['redirect_domain_rules'] ) ){
+			$decisions = $this->sanitize_domain_rules( $new_options['redirect_domain_rules'] );
+			$up = update_option( self::DOMAIN_RULES_OPTION, $decisions );
+			unset( $new_options['redirect_domain_rules'] );
 		}
 
-		$up = update_option( self::OPTION_NAME, $new_options );
+		if( $new_options ){
+			$up = update_option( self::OPTION_NAME, $this->sanitize( $new_options ) ) || $up;
+		}
+
 		$up && $this->set_options();
 
 		return (bool) $up;
+	}
+
+	private function sanitize_domain_rules( array $decisions ): array {
+		$domains = [];
+		foreach( $decisions as $raw_domain => $status ){
+			$domain = Helpers::normalize_host( $raw_domain );
+			if( $domain && in_array( $status, [ 'allowed', 'denied' ], true ) ){
+				$domains[ $domain ] = $status;
+			}
+		}
+		return $domains;
 	}
 
 	private function sanitize( array $options ): array {
@@ -167,16 +180,6 @@ class Options {
 			}
 			elseif( $key === 'url_exclude_patterns' ){
 				// no sanitize... wp_kses($val, 'post');
-			}
-			elseif( $key === 'allowed_redirect_domains' ){
-				$domains = [];
-				foreach( $val as $raw_domain ){
-					$dom = Helpers::normalize_host( $raw_domain );
-					if( $dom ){
-						$domains[] = $dom;
-					}
-				}
-				$val = array_values( array_unique( $domains ) );
 			}
 			elseif( $key === 'access_roles' ){
 				$val = array_map( 'sanitize_key', (array) $val );
