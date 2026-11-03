@@ -1,5 +1,8 @@
 <?php
-namespace KamaClickCounter;
+namespace KamaClickCounter\Upgrade;
+
+use KamaClickCounter\Options;
+use KamaClickCounter\Plugin;
 
 class Upgrader {
 
@@ -7,10 +10,16 @@ class Upgrader {
 
 	private string $db_ver;
 	private string $curr_ver;
+	private Options $options;
 
-	public function __construct( string $start_from_ver = '' ) {
+	public function __construct(
+		Plugin $plugin,
+		Options $options,
+		string $start_from_ver = ''
+	) {
+		$this->options = $options;
 		$this->db_ver = $start_from_ver ?: get_option( self::OPTION_NAME, '1.0' );
-		$this->curr_ver = plugin()->ver;
+		$this->curr_ver = $plugin->ver;
 	}
 
 	public function is_run_upgrade(): bool {
@@ -18,7 +27,7 @@ class Upgrader {
 	}
 
 	public function run_upgrade(): void {
-		$result = $this->run_methods( new Upgrader_Methods() );
+		$result = $this->run_methods( new Upgrader_Methods( $this->options ) );
 
 		/** @noinspection ForgottenDebugOutputInspection */
 		error_log( 'Kama-Click-Counter upgrade result log: ' . print_r( $result, true ) ); // TODO: better logging

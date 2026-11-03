@@ -13,10 +13,25 @@ class Counter {
 		'&' => '__AMPERSAND__',
 	];
 
-	public Options $opt;
+	private Options $opt;
 
-	public function __construct( Options $options ) {
+	private Plugin $plugin;
+	private Month_Clicks_Updater $month_updater;
+	private Redirect_Domain_Review $review;
+	private Redirect_Policy $policy;
+
+	public function __construct(
+		Options $options,
+		Plugin $plugin,
+		Month_Clicks_Updater $month_updater,
+		Redirect_Domain_Review $review,
+		Redirect_Policy $policy
+	) {
 		$this->opt = $options;
+		$this->plugin = $plugin;
+		$this->month_updater = $month_updater;
+		$this->review = $review;
+		$this->policy = $policy;
 	}
 
 	public function init(): void {
@@ -28,7 +43,7 @@ class Counter {
 	 * A script to count links all over the site.
 	 */
 	public function _footer_js(): void {
-		$js = file_get_contents( plugin()->dir . '/assets/counter.min.js' );
+		$js = file_get_contents( $this->plugin->dir . '/assets/counter.min.js' );
 
 		$js = strtr( $js, [
 			'__kcckey__'      => self::COUNT_KEY,
@@ -210,8 +225,8 @@ class Counter {
 
 		$duplicates && $this->merge_duplicate_links( $base_link, $duplicates );
 
-		if( $base_link && plugin()->month_updater->need_update_single_link( $base_link ) ){
-			plugin()->month_updater->update_single_link( $base_link );
+		if( $base_link && $this->month_updater->need_update_single_link( $base_link ) ){
+			$this->month_updater->update_single_link( $base_link );
 		}
 
 		/**
@@ -405,7 +420,7 @@ class Counter {
 			$url = $link->link_url ?? '';
 		}
 
-		$policy = new Redirect_Policy( $this->opt );
+		$policy = $this->policy;
 		$dest_url = $policy->normalize_dest_url( $url );
 		if( ! $dest_url ){
 			wp_die(
@@ -438,7 +453,7 @@ class Counter {
 		}
 
 		if( ! $policy->is_url_allowed( $dest_url ) ){
-			( new Redirect_Domain_Approval() )->queue_domain_for_review( $dest_url, absint( $parsed[ self::PID_KEY ] ?? 0 ) );
+			$this->review->queue_domain_for_review( $dest_url, absint( $parsed[ self::PID_KEY ] ?? 0 ) );
 
 			ob_start();
 			require dirname( __DIR__ ) . '/templates/blocked-redirect.php';

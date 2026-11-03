@@ -118,9 +118,9 @@ class Counter__Test extends KCCTestCase {
 	private function new_counter( array $options ) {
 		static $get_option;
 		$get_option || $get_option = \WP_Mock::userFunction( 'get_option' );
-		$new_counter = static function ( $args ) use ( $get_option ) {
+		$new_counter = function ( $args ) use ( $get_option ) {
 			$get_option->andReturn( $args );
-			return new Counter( new Options() );
+			return $this->make_counter( new Options() );
 		};
 
 		return $new_counter( [ 'in_post' => true, 'hide_url' => false, ] );
@@ -128,9 +128,9 @@ class Counter__Test extends KCCTestCase {
 
 	private function new_counter_cb(): Closure {
 		$get_option = \WP_Mock::userFunction( 'get_option' );
-		return static function ( $args ) use ( $get_option ) {
+		return function ( $args ) use ( $get_option ) {
 			$get_option->andReturn( $args );
-			return new Counter( new Options() );
+			return $this->make_counter( new Options() );
 		};
 	}
 
@@ -218,6 +218,12 @@ class Counter__Test extends KCCTestCase {
 		$this->assertTrue( $call( 'https://s.tld/skip-this-path/file' ) );
 		$this->assertTrue( $call( 'https://s.tld/docs/file.pdf' ) );
 		$this->assertFalse( $call( 'https://s.tld/docs/file.doc' ) );
+	}
+
+	private function make_counter( Options $options ): Counter {
+		$plugin = ( new ReflectionClass( Plugin::class ) )->newInstanceWithoutConstructor();
+		$policy = new Redirect_Policy( $options );
+		return new Counter( $options, $plugin, new Month_Clicks_Updater(), new Redirect_Domain_Review( $options, $policy ), $policy );
 	}
 
 }

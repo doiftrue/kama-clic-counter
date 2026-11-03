@@ -15,7 +15,7 @@ class Widget extends WP_Widget {
 	}
 
 	public static function init(): void {
-		if( ! plugin()->opt->widget ){
+		if( ! container()->get( Options::class )->widget ){
 			return;
 		}
 
@@ -99,13 +99,13 @@ class Widget extends WP_Widget {
 				}
 			}
 			else{
-				$_url = plugin()->counter->get_kcc_url( $link->link_url, $link->in_post, $link->downloads );
+				$_url = container()->get( Counter::class )->get_kcc_url( $link->link_url, $link->in_post, $link->downloads );
 			}
 
 			$tpl = str_replace( '[link_url]', esc_url( $_url ), $tpl );
 
 			// change the rest
-			$lis[] = '<li class="kcc_widget__item">' . plugin()->download_shortcode->tpl_replace_shortcodes( $tpl, $link ) . '</li>' . "\n";
+			$lis[] = '<li class="kcc_widget__item">' . container()->get( Download_Shortcode::class )->tpl_replace_shortcodes( $tpl, $link ) . '</li>' . "\n";
 		}
 
 		$wg_content = '

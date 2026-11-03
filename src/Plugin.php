@@ -24,12 +24,6 @@ class Plugin {
 	/** Access to admin options (change settings) */
 	public bool $admin_access;
 
-	public Options $opt;
-	public Admin $admin;
-	public Counter $counter;
-	public Download_Shortcode $download_shortcode;
-	public Month_Clicks_Updater $month_updater;
-
 	public function __construct( string $main_file_path ) {
 		$this->set_wpdb_tables();
 
@@ -46,8 +40,6 @@ class Plugin {
 		$this->name    = $info['name'] ?? '';
 		$this->ver = $info['version'] ?? '';
 		$this->php_ver = $info['php_ver'] ?? '';
-
-		$this->opt = new Options();
 	}
 
 	public function init(): void {
@@ -60,31 +52,25 @@ class Plugin {
 		$this->set_manage_access();
 		$this->set_admin_access();
 
+		$container = container();
+		$options = $container->get( Options::class );
+
 		if( is_admin() ){
-			$this->admin = new Admin();
-			$this->admin->init();
+			$container->get( Admin\Admin::class )->init();
 		}
 
-		$this->counter = new Counter( $this->opt );
-		$this->counter->init();
+		$container->get( Counter::class )->init();
+		$container->get( Redirect_Domain_Review::class )->init();
+		$container->get( Admin\Redirect_Domain_Approval::class )->init();
 
-		( new Redirect_Domain_Approval() )->init();
-
-		// admin_bar
-		if( $this->opt->toolbar_item && $this->manage_access ){
+		if( $options->toolbar_item && $this->manage_access ){
 			add_action( 'admin_bar_menu', [ $this, '_add_toolbar_menu' ], 90 );
 		}
 
 		Widget::init();
-
-		$this->download_shortcode = new Download_Shortcode();
-		$this->download_shortcode->init();
-
-		$this->month_updater = new Month_Clicks_Updater();
-		$this->month_updater->init();
-
-		$content_replacer = new Content_Replacer( $this->opt );
-		$content_replacer->init();
+		$container->get( Download_Shortcode::class )->init();
+		$container->get( Month_Clicks_Updater::class )->init();
+		$container->get( Content_Replacer::class )->init();
 	}
 
 	private function set_wpdb_tables(): void {
@@ -99,6 +85,8 @@ class Plugin {
 	}
 
 	private function set_manage_access(): void {
+		$options = container()->get( Options::class );
+
 		$this->manage_access = apply_filters( 'kcc_manage_access', null );
 
 		if( $this->manage_access !== null ){
@@ -108,9 +96,9 @@ class Plugin {
 
 		$this->manage_access = (bool) current_user_can( 'manage_options' );
 
-		if( ! $this->manage_access && $this->opt->access_roles ){
+		if( ! $this->manage_access && $options->access_roles ){
 			foreach( wp_get_current_user()->roles as $role ){
-				if( in_array( $role, $this->opt->access_roles, true ) ){
+				if( in_array( $role, $options->access_roles, true ) ){
 					$this->manage_access = true;
 					break;
 				}
@@ -122,7 +110,7 @@ class Plugin {
 		$toolbar->add_menu( [
 			'id'    => 'kcc',
 			'title' => 'Click Counter',
-			'href'  => admin_url( 'admin.php?page=' . plugin()->slug ),
+			'href'  => admin_url( 'admin.php?page=' . $this->slug ),
 		] );
 	}
 
@@ -146,8 +134,9 @@ class Plugin {
 
 		self::update_db_table();
 
-		if( ! $this->opt->get_raw_options() ){
-			$this->opt->reset_to_defaults();
+		$options = container()->get( Options::class );
+		if( ! $options->get_raw_options() ){
+			$options->reset_to_defaults();
 		}
 	}
 

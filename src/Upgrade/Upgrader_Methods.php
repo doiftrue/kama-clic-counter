@@ -4,12 +4,21 @@
  * the version for which this method will be executed during the upgrade process.
  */
 
-namespace KamaClickCounter;
+namespace KamaClickCounter\Upgrade;
+
+use KamaClickCounter\Options;
 
 class Upgrader_Methods extends Upgrader_Methods_Abstract {
 
+	private Options $options;
+
+	public function __construct( Options $options ) {
+		$this->options = $options;
+		parent::__construct();
+	}
+
 	public function v4_1_0( array & $res ): void {
-		$raw_opt = plugin()->opt->get_raw_options();
+		$raw_opt = $this->options->get_raw_options();
 
 		// Move inline styles from template to "download_tpl_styles" option.
 		$tpl = $raw_opt['download_tpl'] ?? '';
@@ -21,7 +30,7 @@ class Upgrader_Methods extends Upgrader_Methods_Abstract {
 			$new_opt['download_tpl'] = str_replace( $full_style, '', $raw_opt['download_tpl'] );
 			$new_opt['download_tpl_styles'] = wp_kses( $css_rules, 'strip' );
 
-			$up = plugin()->opt->update_option( $new_opt );
+			$up = $this->options->update_option( $new_opt );
 			$up && $res['download_tpl_styles'] = 'download_tpl_styles option added from download_tpl';
 		}
 

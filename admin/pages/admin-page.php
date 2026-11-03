@@ -2,36 +2,44 @@
 
 namespace KamaClickCounter;
 
+use KamaClickCounter\Admin\Admin;
+use KamaClickCounter\Admin\Admin_Page;
+
 defined( 'ABSPATH' ) || exit;
 
 $subpage = $_GET['subpage'] ?? '';
 $edit_link_id = (int) ( $_GET['edit_link'] ?? 0 );
+
+$plugin = container()->get( Plugin::class );
+$admin = container()->get( Admin::class );
+$options = container()->get( Options::class );
 ?>
 <style id="kcc-admin-page-css">
-	<?= file_get_contents( plugin()->dir . '/assets/admin-page.css' ) ?>
+	<?= file_get_contents( $plugin->dir . '/assets/admin-page.css' ) ?>
 </style>
 
 <div class="wrap">
 	<?php
-	$msg = plugin()->admin->admin_page->msg;
+	$msg = container()->get( Admin_Page::class )->msg;
 	if( $msg ){
 		$is_error = preg_match( '~error~i', $msg );
 		echo '<div id="message" class="' . ( $is_error ? 'error' : 'updated' ) . '"><p>' . $msg . '</p></div>';
 	}
 
-	require plugin()->dir . '/admin/pages/_admin-menu.php';
+	require "$plugin->dir/admin/pages/_admin-menu.php";
 
-	if( 'settings' === $subpage && plugin()->admin_access ){
-		require plugin()->dir . '/admin/pages/_options.php';
+	if( 'settings' === $subpage && $plugin->admin_access ){
+		require "$plugin->dir/admin/pages/_options.php";
 	}
-	elseif( 'domains' === $subpage && plugin()->admin_access ){
-		require plugin()->dir . '/admin/pages/_domains.php';
+	elseif( 'domains' === $subpage && $plugin->admin_access ){
+		$review = container()->get( Redirect_Domain_Review::class );
+		require "$plugin->dir/admin/pages/_domains.php";
 	}
 	elseif( $edit_link_id ){
-		require plugin()->dir . '/admin/pages/_edit-link.php';
+		require "$plugin->dir/admin/pages/_edit-link.php";
 	}
 	else {
-		require plugin()->dir . '/admin/pages/_table.php';
+		require "$plugin->dir/admin/pages/_table.php";
 	}
 	?>
 </div><!-- wrap -->

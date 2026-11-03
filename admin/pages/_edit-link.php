@@ -1,8 +1,15 @@
 <?php
 namespace KamaClickCounter;
 
+use KamaClickCounter\Admin\Admin;
+
 /**
  * @var int $edit_link_id
+ */
+
+/**
+ * @var Admin $admin
+ * @var Options $options
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -95,7 +102,7 @@ $link = new Link_Item( $link );
 		<?= esc_html__('Date added', 'kama-clic-counter') ?>
 	</div>
 
-	<?php if( plugin()->opt->in_post ){ ?>
+	<?php if( $options->in_post ){ ?>
 		<div class="editlinkform__row">
 			<div>
 				<input type="text" style="width:10rem;" name="up[in_post]" value="<?= esc_attr( $link->in_post ) ?>" readonly="readonly" />
@@ -119,7 +126,7 @@ $link = new Link_Item( $link );
 	<p style="margin-top: 3rem">
 		<input type="submit" name="update_link" class="button-primary" value="<?= esc_attr__( 'Save changes', 'kama-clic-counter' ) ?>" />
 		&nbsp;&nbsp;&nbsp;&nbsp;
-		<a class="button kcc-alert-button" href="<?= esc_url( plugin()->admin->delete_link_url( $link->link_id ) ) ?>"
+		<a class="button kcc-alert-button" href="<?= esc_url( $admin->delete_link_url( $link->link_id ) ) ?>"
 		   onclick="return confirm('<?= __('Sure to delete it?', 'kama-clic-counter') ?>');">
 			<?= __('Delete', 'kama-clic-counter') ?>
 		</a>

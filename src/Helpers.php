@@ -63,9 +63,9 @@ class Helpers {
 			$icon_name = 'default.png';
 		}
 
-		$icon_name = file_exists( plugin()->dir . "/assets/icons/$icon_name" ) ? $icon_name : 'default.png';
+		$icon_name = file_exists( container()->get( Plugin::class )->dir . "/assets/icons/$icon_name" ) ? $icon_name : 'default.png';
 
-		$icon_url = plugin()->url . "/assets/icons/$icon_name";
+		$icon_url = container()->get( Plugin::class )->url . "/assets/icons/$icon_name";
 
 		return apply_filters( 'click_counter__get_icon_url', $icon_url, $icon_name );
 	}

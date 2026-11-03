@@ -6,8 +6,14 @@ class Content_Replacer {
 
 	private Options $opt;
 
-	public function __construct( Options $opt ) {
-		$this->opt = $opt;
+	private Counter $counter;
+
+	public function __construct(
+		Options $options,
+		Counter $counter
+	) {
+		$this->opt = $options;
+		$this->counter = $counter;
 	}
 
 	public function init(): void {
@@ -54,7 +60,7 @@ class Content_Replacer {
 			}
 			unset( $args[0], $args[1] );
 
-			$link = plugin()->counter->get_link( $args['href'] );
+			$link = $this->counter->get_link( $args['href'] );
 			if( $link && $link->link_clicks ){
 				switch( $this->opt->add_hits ){
 					case 'in_title':

@@ -4,7 +4,10 @@
  * This file includs in Admin Class.
  */
 
-namespace KamaClickCounter;
+namespace KamaClickCounter\Admin;
+
+use KamaClickCounter\Plugin;
+use function KamaClickCounter\container;
 
 class TinyMCE {
 
@@ -27,7 +30,7 @@ class TinyMCE {
 	}
 
 	public static function mce_js( $plugin_array ) {
-		$plugin_array['KCC'] = plugin()->url . '/assets/tinymce.js';
+		$plugin_array['KCC'] = container()->get( Plugin::class )->url . '/assets/tinymce.js';
 
 		return $plugin_array;
 	}

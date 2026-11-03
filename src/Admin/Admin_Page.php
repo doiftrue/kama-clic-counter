@@ -1,12 +1,28 @@
 <?php /** @noinspection ForgottenDebugOutputInspection */
 
-namespace KamaClickCounter;
+namespace KamaClickCounter\Admin;
+
+use KamaClickCounter\Counter;
+use KamaClickCounter\Options;
+use KamaClickCounter\Plugin;
+use KamaClickCounter\Redirect_Domain_Review;
 
 class Admin_Page {
 
 	public string $msg = '';
 
-	public function __construct() {
+	private Plugin $plugin;
+	private Options $options;
+	private Redirect_Domain_Review $review;
+
+	public function __construct(
+		Plugin $plugin,
+		Options $options,
+		Redirect_Domain_Review $review
+	) {
+		$this->plugin = $plugin;
+		$this->options = $options;
+		$this->review = $review;
 	}
 
 	public function init(): void {
@@ -15,7 +31,7 @@ class Admin_Page {
 
 	public function _add_options_page(): void {
 		// just in case
-		if( ! plugin()->manage_access ){
+		if( ! $this->plugin->manage_access ){
 			return;
 		}
 
@@ -24,8 +40,8 @@ class Admin_Page {
 			'Kama Click Counter',
 			'Kama Click Counter',
 			'read',
-			plugin()->slug,
-			static fn() => include plugin()->dir . '/admin/pages/admin-page.php'
+			$this->plugin->slug,
+			fn() => include $this->plugin->dir . '/admin/pages/admin-page.php'
 		);
 
 		add_action( "load-$hookname", [ $this, '_on_admin_page_load' ] );
@@ -33,7 +49,7 @@ class Admin_Page {
 
 	public function _on_admin_page_load(): void {
 		// just in case...
-		if( ! plugin()->manage_access ){
+		if( ! $this->plugin->manage_access ){
 			return;
 		}
 
@@ -54,7 +70,7 @@ class Admin_Page {
 		}
 		// reset options
 		elseif( $is_reset ){
-			plugin()->opt->reset_to_defaults();
+			$this->options->reset_to_defaults();
 			$this->msg = __( 'Settings reseted to defaults', 'kama-clic-counter' );
 		}
 		// update_link
@@ -90,15 +106,15 @@ class Admin_Page {
 	private function handle_save_options(): void {
 		$POST = wp_unslash( $_POST );
 		$new_options = [];
-		foreach( plugin()->opt->get_def_options() as $key => $_ ){
-			$new_options[ $key ] = $POST[ $key ] ?? plugin()->opt->$key;
+		foreach( $this->options->get_def_options() as $key => $_ ){
+			$new_options[ $key ] = $POST[ $key ] ?? $this->options->$key;
 		}
 
 		if( isset( $POST['allowed_redirect_domains'] ) ){
 			$new_options['allowed_redirect_domains'] = preg_split( '/[\s,]+/u', $POST['allowed_redirect_domains'], -1, PREG_SPLIT_NO_EMPTY );
 		}
 
-		$this->msg = plugin()->opt->update_option( $new_options )
+		$this->msg = $this->options->update_option( $new_options )
 			? __( 'Settings updated.', 'kama-clic-counter' )
 			: __( 'Error: Failed to update the settings!', 'kama-clic-counter' );
 	}
@@ -138,7 +154,7 @@ class Admin_Page {
 	 */
 	private function update_link( int $link_id, array $data ) {
 		global $wpdb;
-		( new Redirect_Domain_Approval() )->clear_cache();
+		$this->review->clear_cache();
 
 		if( $link_id ){
 			$query = $wpdb->update( $wpdb->kcc_clicks, $data, [ 'link_id' => $link_id ] );
@@ -165,7 +181,7 @@ class Admin_Page {
 	 */
 	private function delete_links( $array_ids = [] ): bool {
 		global $wpdb;
-		( new Redirect_Domain_Approval() )->clear_cache();
+		$this->review->clear_cache();
 
 		$array_ids = array_filter( array_map( 'intval', (array) $array_ids ) );
 

@@ -45,8 +45,10 @@ class Redirect_Policy__Test extends KCCTestCase {
 	public function test__redirect__unapproved_counts_before_warning(): void {
 		\WP_Mock::userFunction( 'get_option' )->andReturn( [] );
 		$plugin = ( new \ReflectionClass( Plugin::class ) )->newInstanceWithoutConstructor();
-		$plugin->opt = new Options();
-		\WP_Mock::userFunction( __NAMESPACE__ . '\\plugin' )->andReturn( $plugin );
+		$container = new Container();
+		$container->set( Plugin::class, $plugin );
+		$container->set( Options::class, new Options() );
+		\WP_Mock::userFunction( __NAMESPACE__ . '\\container' )->andReturn( $container );
 		\WP_Mock::userFunction( 'update_option', [
 			'args' => [ 'kcc_pending_domains', [ 'attacker.example' => [ [
 				'url' => 'https://attacker.example/phishing', 'post_id' => 0, 'label' => 'Blocked counter request',
@@ -64,7 +66,7 @@ class Redirect_Policy__Test extends KCCTestCase {
 			$this->assertSame( '<p>Custom warning</p>', $message );
 			throw new \RuntimeException( 'blocked' );
 		} ] );
-		$counter = new class( new Options() ) extends Counter {
+		$counter = new class( ...$this->counter_dependencies() ) extends Counter {
 			public array $counted = [];
 			public function do_count( $url, $count = true ) {
 				$this->counted = $url;
@@ -91,8 +93,10 @@ class Redirect_Policy__Test extends KCCTestCase {
 	public function test__redirect__unapproved_id_counts_before_warning(): void {
 		\WP_Mock::userFunction( 'get_option' )->andReturn( [] );
 		$plugin = ( new \ReflectionClass( Plugin::class ) )->newInstanceWithoutConstructor();
-		$plugin->opt = new Options();
-		\WP_Mock::userFunction( __NAMESPACE__ . '\\plugin' )->andReturn( $plugin );
+		$container = new Container();
+		$container->set( Plugin::class, $plugin );
+		$container->set( Options::class, new Options() );
+		\WP_Mock::userFunction( __NAMESPACE__ . '\\container' )->andReturn( $container );
 		\WP_Mock::userFunction( 'update_option', [
 			'args' => [ 'kcc_pending_domains', [ 'attacker.example' => [ [
 				'url' => 'http://attacker.example/phishing', 'post_id' => 0, 'label' => 'Blocked counter request',
@@ -104,7 +108,7 @@ class Redirect_Policy__Test extends KCCTestCase {
 			$this->assertStringContainsString( '<a href="http://attacker.example/phishing"', $message );
 			throw new \RuntimeException( 'blocked ID' );
 		} ] );
-		$counter = new class( new Options() ) extends Counter {
+		$counter = new class( ...$this->counter_dependencies() ) extends Counter {
 			public array $counted = [];
 			public function get_link( $url, $clear_cache = false ): ?Link_Item {
 				$link = ( new \ReflectionClass( Link_Item::class ) )->newInstanceWithoutConstructor();
@@ -142,7 +146,7 @@ class Redirect_Policy__Test extends KCCTestCase {
 				throw new \RuntimeException( 'invalid destination' );
 			},
 		] );
-		$counter = new class( new Options() ) extends Counter {
+		$counter = new class( ...$this->counter_dependencies() ) extends Counter {
 			public function do_count( $url, $count = true ) {
 				throw new \LogicException( 'Invalid destinations must not be counted.' );
 			}
@@ -159,6 +163,13 @@ class Redirect_Policy__Test extends KCCTestCase {
 			$_GET = $old_get;
 			$_SERVER['REQUEST_URI'] = $old_uri;
 		}
+	}
+
+	private function counter_dependencies(): array {
+		$options = new Options();
+		$plugin = ( new \ReflectionClass( Plugin::class ) )->newInstanceWithoutConstructor();
+		$policy = new Redirect_Policy( $options );
+		return [ $options, $plugin, new Month_Clicks_Updater(), new Redirect_Domain_Review( $options, $policy ), $policy ];
 	}
 
 }

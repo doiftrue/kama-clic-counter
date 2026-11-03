@@ -1,6 +1,6 @@
 <?php
 
-namespace KamaClickCounter;
+namespace KamaClickCounter\Upgrade;
 
 abstract class Upgrader_Methods_Abstract {
 

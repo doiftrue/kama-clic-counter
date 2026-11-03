@@ -4,7 +4,18 @@ namespace KamaClickCounter;
 
 class Download_Shortcode {
 
-	public function __construct() {
+	private Options $options;
+	private Counter $counter;
+	private Plugin $plugin;
+
+	public function __construct(
+		Options $options,
+		Counter $counter,
+		Plugin $plugin
+	) {
+		$this->options = $options;
+		$this->counter = $counter;
+		$this->plugin = $plugin;
 	}
 
 	public function init(): void {
@@ -25,7 +36,7 @@ class Download_Shortcode {
 			return '';
 		}
 
-		$styles = plugin()->opt->download_tpl_styles;
+		$styles = container()->get( Options::class )->download_tpl_styles;
 		if( ! $styles ){
 			return '';
 		}
@@ -46,12 +57,12 @@ class Download_Shortcode {
 			return '[download]';
 		}
 
-		$kcc_url = plugin()->counter->get_kcc_url( $atts['url'], $post->ID, 1 );
+		$kcc_url = $this->counter->get_kcc_url( $atts['url'], $post->ID, 1 );
 
-		$link = plugin()->counter->get_link( $kcc_url );
+		$link = $this->counter->get_link( $kcc_url );
 		if( ! $link ){
-			plugin()->counter->do_count( $kcc_url, $count = false ); // don't count this operation
-			$link = plugin()->counter->get_link( $kcc_url );
+			$this->counter->do_count( $kcc_url, $count = false ); // don't count this operation
+			$link = $this->counter->get_link( $kcc_url );
 		}
 		if( ! $link ){
 			return 'Link not found in DB for [download] shortcode.';
@@ -71,7 +82,7 @@ class Download_Shortcode {
 			return $out;
 		}
 
-		$tpl = plugin()->opt->download_tpl;
+		$tpl = $this->options->download_tpl;
 
 		$tpl = str_replace( '[link_url]', esc_url( $kcc_url ), $tpl );
 		$atts['title'] && ( $tpl = str_replace( '[link_title]',       esc_html( $atts['title'] ), $tpl ) );
@@ -124,12 +135,12 @@ class Download_Shortcode {
 	 * Returns the URL on the edit links in the admin
 	 */
 	public function edit_link_button( int $link_id, string $edit_text = '' ): string {
-		if( ! plugin()->manage_access ){
+		if( ! $this->plugin->manage_access ){
 			return '';
 		}
 
 		return sprintf( '<a class="kcc-edit-link" href="%s">%s</a>',
-			admin_url( 'admin.php?page=' . plugin()->slug . "&edit_link=$link_id" ),
+			admin_url( 'admin.php?page=' . $this->plugin->slug . "&edit_link=$link_id" ),
 			( $edit_text ?: '✎' )
 		);
 	}

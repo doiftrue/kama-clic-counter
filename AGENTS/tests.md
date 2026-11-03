@@ -2,6 +2,8 @@
 
 PHPUnit tests are located in `tests/unit/tests/`.
 
+`src/Container.php` is external code and does not need test coverage.
+
 ## Instructions
 
 - Structure of files should follow `src/*`.

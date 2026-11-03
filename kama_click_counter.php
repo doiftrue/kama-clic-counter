@@ -23,19 +23,31 @@ defined( 'ABSPATH' ) || exit;
 require_once __DIR__ . '/autoload.php';
 require_once __DIR__ . '/admin/admin-functions.php';
 
-register_activation_hook( __FILE__, [ plugin(), 'activation' ] );
+container( new Container() );
+container()->set( Plugin::class, new Plugin( __FILE__ ) );
+$plugin = container()->get( Plugin::class );
+
+register_activation_hook( __FILE__, [ $plugin, 'activation' ] );
 
 /**
  * NOTE: Init the plugin later on the 'after_setup_theme' hook to
  * run current_user_can() later to avoid possible conflicts.
  */
-add_action( 'after_setup_theme', [ plugin(), 'init' ] );
+add_action( 'after_setup_theme', [ $plugin, 'init' ] );
 
-function plugin(): Plugin {
+function container( ?Container $container = null ): ?Container {
 	static $instance;
-	$instance || $instance = new Plugin( __FILE__ );
+
+	if( $container ){
+		$instance = $container;
+	}
 
 	return $instance;
 }
 
-
+/**
+ * @deprecated Use container()->get( Plugin::class ).
+ */
+function plugin(): Plugin {
+	return container()->get( Plugin::class );
+}

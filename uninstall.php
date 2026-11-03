@@ -2,6 +2,8 @@
 
 namespace KamaClickCounter;
 
+use KamaClickCounter\Upgrade\Upgrader;
+
 if( ! defined( 'WP_UNINSTALL_PLUGIN' ) ){
 	exit;
 }

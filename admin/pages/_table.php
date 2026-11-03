@@ -2,6 +2,13 @@
 
 namespace KamaClickCounter;
 
+use KamaClickCounter\Admin\Admin;
+
+/**
+ * @var Admin $admin
+ * @var Options $options
+ */
+
 defined( 'ABSPATH' ) || exit;
 
 global $wpdb;
@@ -121,7 +128,7 @@ if( ! empty( $found_rows ) && $found_rows > $limit ){
 			<th><?= _kcc_head_text( __( 'All', 'kama-clic-counter' ), 'link_clicks' ) ?></th>
 			<th><?= __( 'History', 'kama-clic-counter' ) ?></th>
 			<th><?= __( 'Size', 'kama-clic-counter' ) ?></th>
-			<?php if( plugin()->opt->in_post ){ ?>
+			<?php if( $options->in_post ){ ?>
 				<th><?= _kcc_head_text( __( 'Post', 'kama-clic-counter' ), 'in_post' ) ?></th>
 			<?php } ?>
 			<th><?= _kcc_head_text( __( 'Attach', 'kama-clic-counter' ), 'attach_id' ) ?></th>
@@ -138,7 +145,7 @@ if( ! empty( $found_rows ) && $found_rows > $limit ){
 			/** @var Link_Item $link */
 			$alt = ( ++$i % 2 ) ? 'class="alternate"' : '';
 
-			$is_link_in_post   = ( plugin()->opt->in_post && $link->in_post );
+			$is_link_in_post   = ( $options->in_post && $link->in_post );
 			$in_post           = $is_link_in_post ? get_post( $link->in_post ) : 0;
 			$in_post_permalink = $in_post ? get_permalink( $in_post->ID ) : '';
 
@@ -154,7 +161,7 @@ if( ! empty( $found_rows ) && $found_rows > $limit ){
 					) : '',
 				sprintf( '<a href="%s">URL</a>', esc_url( $link->link_url ) ),
 				sprintf( '<span class="trash"><a class="submitdelete" href="%s">%s</a></span>',
-					esc_url( plugin()->admin->delete_link_url( $link->link_id ) ),
+					esc_url( $admin->delete_link_url( $link->link_id ) ),
 					__( 'Delete', 'kama-clic-counter' )
 				),
 				sprintf( '<span style="color:#999;">%s</span>', esc_html( $link->link_title ) ),
@@ -191,7 +198,7 @@ if( ! empty( $found_rows ) && $found_rows > $limit ){
 				</td>
 
 				<td><?= esc_html( $link->file_size ) ?></td>
-				<?php if( plugin()->opt->in_post ){ ?>
+				<?php if( $options->in_post ){ ?>
 					<td><?= ($link->in_post && $in_post)
 							? sprintf( '<a href="%s" title="%s" target="_blank">%s</a>', esc_url( $in_post_permalink ), esc_attr( $in_post->post_title ), $link->in_post )
 							: ''

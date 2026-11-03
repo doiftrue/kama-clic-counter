@@ -2,10 +2,18 @@
 
 namespace KamaClickCounter;
 
+use KamaClickCounter\Admin\Admin;
+
+/**
+ * @var Plugin $plugin
+ * @var Admin $admin
+ * @var Options $options
+ * @var Redirect_Domain_Review $review
+ */
+
 defined( 'ABSPATH' ) || exit;
 
-$opt = plugin()->opt;
-$pending_domains = ( new Redirect_Domain_Approval() )->pending();
+$pending_domains = $review->pending();
 $domain_pages = (int) ceil( count( $pending_domains ) / 50 );
 $domain_page = min( max( 1, (int) ( $_GET['domain_page'] ?? 1 ) ), max( 1, $domain_pages ) );
 $pending_domains = array_slice( $pending_domains, ( $domain_page - 1 ) * 50, 50, true );
@@ -21,7 +29,7 @@ $pending_domains = array_slice( $pending_domains, ( $domain_page - 1 ) * 50, 50,
 
 	if( $domain_pages > 1 ) {
 		echo wp_kses_post( paginate_links( [
-			'base' => add_query_arg( 'domain_page', '%#%', plugin()->admin->admin_page_url( [ 'subpage' => 'domains' ] ) ),
+			'base' => add_query_arg( 'domain_page', '%#%', $admin->admin_page_url( [ 'subpage' => 'domains' ] ) ),
 			'current' => $domain_page,
 			'total' => $domain_pages,
 		] ) );
@@ -53,7 +61,7 @@ $pending_domains = array_slice( $pending_domains, ( $domain_page - 1 ) * 50, 50,
 					<?php foreach( $sources as $source ) {
 						$edit_url = ! empty( $source['post_id'] ) ? get_edit_post_link( $source['post_id'] ) : '';
 						if( ! empty( $source['link_id'] ) ){
-							$edit_url = plugin()->admin->admin_page_url( [ 'edit_link' => $source['link_id'] ] );
+							$edit_url = $admin->admin_page_url( [ 'edit_link' => $source['link_id'] ] );
 						}
 						?>
 						<li>
@@ -75,7 +83,7 @@ $pending_domains = array_slice( $pending_domains, ( $domain_page - 1 ) * 50, 50,
 
 		<p><button class="button" name="bulk_approve" value="1" type="submit" form="kcc-domain-form"><?php esc_html_e( 'Allow selected domains', 'kama-clic-counter' ); ?></button></p>
 
-		<script id="kcc-admin-domains"><?= file_get_contents( plugin()->dir . '/assets/admin-domains.js' ) ?></script>
+		<script id="kcc-admin-domains"><?= file_get_contents( $plugin->dir . '/assets/admin-domains.js' ) ?></script>
 	<?php } ?>
 
 	<div class="kcc-domain-editor">
@@ -83,7 +91,7 @@ $pending_domains = array_slice( $pending_domains, ( $domain_page - 1 ) * 50, 50,
 		<form method="post" action="">
 			<?php wp_nonce_field( 'save_options' ); ?>
 			<label class="screen-reader-text" for="kcc-allowed-domains"><?php esc_html_e( 'Allowed redirect domains', 'kama-clic-counter' ); ?></label>
-			<textarea id="kcc-allowed-domains" name="allowed_redirect_domains" rows="6" class="large-text allowed_domains_js" placeholder="example.com"><?= esc_textarea( implode( "\n", $opt->allowed_redirect_domains ) ) ?></textarea>
+			<textarea id="kcc-allowed-domains" name="allowed_redirect_domains" rows="6" class="large-text allowed_domains_js" placeholder="example.com"><?= esc_textarea( implode( "\n", $options->allowed_redirect_domains ) ) ?></textarea>
 
 			<p class="description">
 				<?php esc_html_e( 'One external domain per line, without scheme, path or port. Subdomains need separate approval. The configured site domain is always allowed. Unapproved destinations show a warning with a manual link; clicks are still counted. Only HTTP and HTTPS are allowed. Approval applies to the domain regardless of port.', 'kama-clic-counter' ); ?>

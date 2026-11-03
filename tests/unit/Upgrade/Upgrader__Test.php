@@ -2,7 +2,8 @@
 
 namespace KamaClickCounter;
 
-use Closure;
+use KamaClickCounter\Upgrade\Upgrader;
+use KamaClickCounter\Upgrade\Upgrader_Methods_Abstract;
 use ReflectionClass;
 
 class Upgrader__Test extends KCCTestCase {
