@@ -80,9 +80,13 @@ class Redirect_Domain_Approval {
 
 	public static function domain_badge( int $count ): string {
 		$label = sprintf( _n( '%s domain needs a decision', '%s domains need a decision', $count, 'kama-clic-counter' ), number_format_i18n( $count ) );
-		return sprintf(
-			'<span class="domain_badge_js" title="%1$s" aria-label="%1$s" %2$s style="background:#f0c33c;color:#1d2327;border-radius:1em;padding:.1em .5em;font-size:11px;font-weight:600;line-height:1.5;margin-left:4px">%3$s</span>',
-			esc_attr( $label ), $count ? '' : 'hidden', esc_html( number_format_i18n( $count ) )
+		return strtr(
+			'<span class="domain_badge_js" title="{label}" aria-label="{label}" {hidden} style="background:#f0c33c;color:#1d2327;border-radius:1em;padding:.1em .5em;margin-left:4px;font-size:80%;font-weight:600;line-height:1.5;vertical-align: text-bottom;">{count}</span>',
+			[
+				'{label}' => esc_attr( $label ),
+				'{hidden}' => $count ? '' : 'hidden',
+				'{count}' => esc_html( number_format_i18n( $count ) ),
+			]
 		);
 	}
 
