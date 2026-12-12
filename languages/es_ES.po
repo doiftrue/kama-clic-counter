@@ -1,0 +1,593 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Kama Click Counter\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-13 01:23+0500\n"
+"PO-Revision-Date: 2026-12-13 01:23+0500\n"
+"Last-Translator: \n"
+"Language-Team: es_ES\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: admin/pages/_options.php:18
+msgid ""
+"Downloads template. This code replaces the shortcode <code>[download "
+"url=\"URL\"]</code> in content:"
+msgstr "Plantilla de descarga. Este código sustituye al shortcode <code>[download url=\"URL\"]</code> en el contenido:"
+
+#: admin/pages/_options.php:44
+msgid "hide link URL with link ID. Works only for download block."
+msgstr "Ocultar la URL con el ID del enlace. Solo funciona en el bloque de descarga."
+
+#: admin/pages/_options.php:49
+msgid "html class of the link of witch clicks we want to consider."
+msgstr "Clase HTML de los enlaces cuyos clics se contarán."
+
+#: admin/pages/_options.php:51
+msgid ""
+"Clicks on links with the same code <code>&lt;a class=&quot;count&quot; "
+"href=&quot;#&quot;&gt;link text&lt;/a&gt;</code> will be considered. Leave "
+"the field in order to disable this option - it save little server resourses."
+msgstr "Se contarán los clics en enlaces como <code>&lt;a class=&quot;count&quot; href=&quot;#&quot;&gt;link text&lt;/a&gt;</code>. Deja el campo vacío para desactivar esta opción y ahorrar recursos del servidor."
+
+#: admin/pages/_options.php:55
+msgid "How to display statistics for the links in content?"
+msgstr "¿Cómo se muestran las estadísticas de los enlaces en el contenido?"
+
+#: admin/pages/_options.php:57
+msgid "don't show"
+msgstr "No mostrar"
+
+#: admin/pages/_options.php:58
+msgid "in the title attribute"
+msgstr "En el atributo title"
+
+#: admin/pages/_options.php:59
+msgid "as text after link"
+msgstr "Como texto después del enlace"
+
+#: admin/pages/_options.php:62
+msgid "Disable this option and save 1 database query for each link!"
+msgstr "Desactiva esta opción para ahorrar una consulta a la base de datos por enlace."
+
+#: admin/pages/_options.php:66
+msgid "Exclude filter"
+msgstr "Filtro de exclusión"
+
+#: admin/pages/_options.php:69
+msgid ""
+"If URL contain defined here substring, click on it will NOT BE count. "
+"Separate with comma or new line."
+msgstr "No se contarán los clics en URL que contengan alguno de estos fragmentos. Sepáralos con comas o saltos de línea."
+
+#: admin/pages/_options.php:71
+msgid ""
+"Substring starting and ending with / becomes regular expression, ex: /"
+"^[0-9]+/."
+msgstr "Los fragmentos entre barras se interpretan como expresiones regulares, por ejemplo, /^[0-9]+/."
+
+#: admin/pages/_options.php:79
+msgid ""
+"distinguish clicks on the same links, but from different posts. Uncheck in "
+"order to count clicks in different posts in one place."
+msgstr "Contar los clics en un mismo enlace por separado para cada entrada. Desmarca la casilla para sumarlos."
+
+#: admin/pages/_options.php:87
+msgid "enable WordPress widget?"
+msgstr "Activar el widget de WordPress"
+
+#: admin/pages/_options.php:95
+msgid "show link on stat in Admin Bar"
+msgstr "Mostrar un enlace a las estadísticas en la barra de administración"
+
+#: admin/pages/_options.php:118
+msgid ""
+"Role names, except 'administrator' which will have access to KCC stat and "
+"links manage."
+msgstr "Nombres de los perfiles, aparte de «administrator», que podrán ver las estadísticas de KCC y gestionar enlaces."
+
+#: admin/pages/_options.php:126 admin/pages/_edit-link.php:127
+msgid "Save changes"
+msgstr "Guardar cambios"
+
+#: admin/pages/_options.php:128
+msgid "Reset to defaults"
+msgstr "Restaurar valores por defecto"
+
+#: admin/pages/_options.php:128
+msgid "Sure to reset settings?"
+msgstr "¿Quieres restablecer los ajustes?"
+
+#: admin/pages/_edit-link.php:22
+msgid "Link not found..."
+msgstr "Enlace no encontrado…"
+
+#: admin/pages/_edit-link.php:44
+msgid "Go back"
+msgstr "Volver"
+
+#: admin/pages/_edit-link.php:57
+msgid "All clicks"
+msgstr "Total de clics"
+
+#: admin/pages/_edit-link.php:62
+#, php-format
+msgid "Current Month clicks — %s per day"
+msgstr "Clics este mes — %s al día"
+
+#: admin/pages/_edit-link.php:67
+msgid "Previous Month clicks"
+msgstr "Clics del mes pasado"
+
+#: admin/pages/_edit-link.php:71
+msgid "Clicks history"
+msgstr "Historial de clics"
+
+#: admin/pages/_edit-link.php:74
+msgid "File size"
+msgstr "Tamaño del archivo"
+
+#: admin/pages/_edit-link.php:77
+msgid "File name"
+msgstr "Nombre del archivo"
+
+#: admin/pages/_edit-link.php:80
+msgid "File title"
+msgstr "Título del archivo"
+
+#: admin/pages/_edit-link.php:83
+msgid "File description"
+msgstr "Descripción del archivo"
+
+#: admin/pages/_edit-link.php:95
+msgid "Link to file"
+msgstr "Enlace al archivo"
+
+#: admin/pages/_edit-link.php:102
+msgid "Date added"
+msgstr "Fecha de creación"
+
+#: admin/pages/_edit-link.php:111
+msgid "Post ID"
+msgstr "ID de la entrada"
+
+#: admin/pages/_edit-link.php:130
+msgid "Sure to delete it?"
+msgstr "¿Seguro que quieres borrarlo?"
+
+#: admin/pages/_edit-link.php:131 admin/pages/_table.php:175
+msgid "Delete"
+msgstr "Borrar"
+
+#: admin/pages/_table.php:19 admin/pages/_domains.php:20
+#: admin/pages/_domains.php:37
+msgid "Allowed"
+msgstr "Permitida"
+
+#: admin/pages/_table.php:20 admin/pages/_domains.php:21
+#: admin/pages/_domains.php:38
+msgid "Denied"
+msgstr "Denegada"
+
+#: admin/pages/_table.php:21 admin/pages/_domains.php:19
+#: admin/pages/_domains.php:39
+msgid "Undecided"
+msgstr "Pendiente"
+
+#: admin/pages/_table.php:68
+msgid "Nothing found."
+msgstr "No se ha encontrado nada."
+
+#: admin/pages/_table.php:88
+msgid "Clear out the filter:"
+msgstr "Borrar el filtro:"
+
+#: admin/pages/_table.php:90
+msgid "type any part of URL..."
+msgstr "Escribe parte de la URL…"
+
+#: admin/pages/_table.php:99
+msgid "Here"
+msgstr "Aquí"
+
+#: admin/pages/_table.php:99
+msgid "There"
+msgstr "Allí"
+
+#: admin/pages/_table.php:121
+msgid "Sort"
+msgstr "Ordenar"
+
+#: admin/pages/_table.php:133
+msgid "File"
+msgstr "Archivo"
+
+#: admin/pages/_table.php:134
+msgid "Automatic redirect status"
+msgstr "Estado de la redirección automática"
+
+#: admin/pages/_table.php:134
+msgid "Redirect"
+msgstr "Redirección"
+
+#: admin/pages/_table.php:135
+msgid "Month"
+msgstr "Mes"
+
+#: admin/pages/_table.php:136
+msgid "Prev M"
+msgstr "Mes ant."
+
+#: admin/pages/_table.php:137 admin/pages/_domains.php:18
+msgid "All"
+msgstr "Todos"
+
+#: admin/pages/_table.php:138
+msgid "History"
+msgstr "Historial"
+
+#: admin/pages/_table.php:139
+msgid "Size"
+msgstr "Tamaño"
+
+#: admin/pages/_table.php:141 admin/pages/_table.php:170
+msgid "Post"
+msgstr "Entrada"
+
+#: admin/pages/_table.php:143
+msgid "Attach"
+msgstr "Adjunto"
+
+#: admin/pages/_table.php:144
+msgid "Added"
+msgstr "Añadido"
+
+#: admin/pages/_table.php:145
+msgid "Last Click"
+msgstr "Último clic"
+
+#: admin/pages/_table.php:165
+msgid "Edit"
+msgstr "Editar"
+
+#: admin/pages/_table.php:185
+msgid "Link"
+msgstr "Enlace"
+
+#: admin/pages/_table.php:191
+msgid "Find similar"
+msgstr "Buscar similares"
+
+#: admin/pages/_table.php:192 admin/pages/_domains.php:110
+msgid "from post"
+msgstr "de la entrada"
+
+#: admin/pages/_table.php:200
+msgid "Internal link — automatic redirect is allowed."
+msgstr "Enlace interno — se permite la redirección automática."
+
+#: admin/pages/_table.php:208
+msgid "day"
+msgstr "día"
+
+#: admin/pages/_table.php:234
+msgid "yes"
+msgstr "sí"
+
+#: admin/pages/_table.php:240
+msgid "DELETE selected links"
+msgstr "BORRAR los enlaces seleccionados"
+
+#: admin/pages/_admin-menu.php:18
+msgid "Link editing"
+msgstr "Editar enlace"
+
+#: admin/pages/_admin-menu.php:24 src/Admin/Admin.php:63
+msgid "Settings"
+msgstr "Ajustes"
+
+#: admin/pages/_admin-menu.php:34
+msgid "Links List"
+msgstr "Lista de enlaces"
+
+#: admin/pages/_admin-menu.php:43
+msgid "External Domains"
+msgstr "Dominios externos"
+
+#: admin/pages/_domains.php:35
+msgid "External link domains and their automatic redirect status."
+msgstr "Dominios de los enlaces externos y estado de la redirección automática."
+
+#: admin/pages/_domains.php:37
+msgid "Visitors go straight to the destination when they click."
+msgstr "Al hacer clic, los visitantes van directamente al destino."
+
+#: admin/pages/_domains.php:38
+msgid "Visitors see a warning message and can follow the link manually."
+msgstr "Los visitantes ven un aviso y pueden abrir el enlace manualmente."
+
+#: admin/pages/_domains.php:39
+msgid ""
+"Choose whether to allow or deny automatic redirects. Until then, visitors "
+"see the same warning as for denied domains."
+msgstr "Elige si quieres permitir o denegar las redirecciones automáticas. Hasta entonces, los visitantes verán el mismo aviso que para los dominios rechazados."
+
+#: admin/pages/_domains.php:42
+msgid "Details"
+msgstr "Detalles"
+
+#: admin/pages/_domains.php:43
+msgid "Security:"
+msgstr "Seguridad:"
+
+#: admin/pages/_domains.php:43
+msgid ""
+"Domain approval helps protect visitors from misleading links. Without it, "
+"someone could create a counter link that starts with your site address but "
+"sends visitors to any other website, including a fake login page or a "
+"harmful site. They could share that link elsewhere without adding it to your "
+"content. Visitors might trust it because they recognize your domain, then be "
+"taken to the other site automatically."
+msgstr "La aprobación de dominios ayuda a proteger a los visitantes de enlaces engañosos. Sin ella, alguien podría crear un enlace de seguimiento que empiece por la dirección de tu sitio pero lleve a cualquier otra web, incluso a una página de acceso falsa o a un sitio malicioso. Podría compartirlo en otro lugar sin añadirlo a tu contenido. Al reconocer tu dominio, los visitantes podrían confiar en el enlace y acabar automáticamente en el otro sitio."
+
+#: admin/pages/_domains.php:44
+msgid ""
+"These settings let you choose which domains visitors can be sent to "
+"automatically. For denied or unreviewed domains, visitors see a warning and "
+"can decide whether to follow the link themselves."
+msgstr "Estos ajustes te permiten elegir a qué dominios se puede redirigir automáticamente a los visitantes. Si el dominio se ha rechazado o está pendiente de revisión, verán un aviso y podrán decidir si quieren abrir el enlace."
+
+#: admin/pages/_domains.php:47
+msgid "Domain status"
+msgstr "Estado del dominio"
+
+#: admin/pages/_domains.php:57
+msgid "No domains found for this filter."
+msgstr "Ningún dominio coincide con este filtro."
+
+#: admin/pages/_domains.php:69
+msgid "Failed to update the domain. Please try again."
+msgstr "No se ha podido actualizar el dominio. Inténtalo de nuevo."
+
+#: admin/pages/_domains.php:77
+msgid "Status"
+msgstr "Estado"
+
+#: admin/pages/_domains.php:78
+msgid "Domain"
+msgstr "Dominio"
+
+#: admin/pages/_domains.php:79
+msgid "Action"
+msgstr "Acción"
+
+#: admin/pages/_domains.php:80
+msgid "Used in"
+msgstr "Se usa en"
+
+#: admin/pages/_domains.php:88
+msgid "Allow"
+msgstr "Permitir"
+
+#: admin/pages/_domains.php:88
+msgid "Deny"
+msgstr "Denegar"
+
+#: admin/pages/_domains.php:98
+msgid "No recorded links"
+msgstr "No hay enlaces registrados"
+
+#: admin/pages/_domains.php:113
+msgid "Clicks counted sitewide"
+msgstr "Clics contabilizados en todo el sitio"
+
+#: admin/pages/_domains.php:115
+msgid "Post not found"
+msgstr "Entrada no encontrada"
+
+#: admin/pages/_domains.php:117
+msgid "No post recorded"
+msgstr "No hay ninguna entrada registrada"
+
+#: admin/admin-functions.php:10
+msgid "Shortcodes that can be used in template:"
+msgstr "Shortcodes disponibles en la plantilla:"
+
+#: admin/admin-functions.php:11
+msgid "[icon_url] - URL to file icon"
+msgstr "[icon_url] - URL del icono del archivo"
+
+#: admin/admin-functions.php:12
+msgid "[link_url] - URL to download"
+msgstr "[link_url] - URL de descarga"
+
+#: admin/admin-functions.php:13
+msgid "[link_name]"
+msgstr "[link_name]"
+
+#: admin/admin-functions.php:14
+msgid "[link_title]"
+msgstr "[link_title]"
+
+#: admin/admin-functions.php:15
+msgid "[link_clicks] - number of clicks"
+msgstr "[link_clicks] - número de clics"
+
+#: admin/admin-functions.php:16
+msgid "[file_size]"
+msgstr "[file_size]"
+
+#: admin/admin-functions.php:17
+msgid "[link_date:d.M.Y] - date in \"d.M.Y\"  format"
+msgstr "[link_date:d.M.Y] - fecha en formato «d.M.Y»"
+
+#: admin/admin-functions.php:18
+msgid "[link_description]"
+msgstr "[link_description]"
+
+#: admin/admin-functions.php:19
+msgid "[edit_link] - URL to edit link in admin"
+msgstr "[edit_link] - URL para editar el enlace en la administración"
+
+#: src/Widget.php:12
+msgid "KCC: Top Downloads"
+msgstr "KCC: Descargas más populares"
+
+#: src/Widget.php:13
+msgid "Kama Click Counter Widget"
+msgstr "Widget de Kama Click Counter"
+
+#: src/Widget.php:142
+msgid "Top Downloads"
+msgstr "Descargas más populares"
+
+#: src/Widget.php:152
+msgid "Title:"
+msgstr "Título:"
+
+#: src/Widget.php:162
+msgid "how many links to show?"
+msgstr "¿Cuántos enlaces se mostrarán?"
+
+#: src/Widget.php:168
+msgid "all clicks"
+msgstr "Total de clics"
+
+#: src/Widget.php:169
+msgid "clicks per day"
+msgstr "Clics al día"
+
+#: src/Widget.php:170
+msgid "how to sort the result?"
+msgstr "¿Cómo se ordenan los resultados?"
+
+#: src/Widget.php:178
+msgid "show links older then this data (ex. 2014-08-09)"
+msgstr "Mostrar enlaces anteriores a esta fecha (p. ej., 2014-08-09)"
+
+#: src/Widget.php:184
+msgid "display only downloads, but not all links?"
+msgstr "¿Mostrar solo las descargas?"
+
+#: src/Widget.php:189
+msgid "Use URL to post with the link, and not URL of the link "
+msgstr "Usar la URL de la entrada que contiene el enlace en lugar de la del enlace"
+
+#: src/Widget.php:194
+msgid "Out template:"
+msgstr "Plantilla de salida:"
+
+#: src/Widget.php:200
+msgid "Template CSS:"
+msgstr "CSS de la plantilla:"
+
+#: src/Content_Replacer.php:67 src/Content_Replacer.php:70
+msgid "clicks:"
+msgstr "clics:"
+
+#: src/Counter.php:424
+msgid "Invalid destination URL: {URL}"
+msgstr "URL de destino no válida: {URL}"
+
+#: src/Counter.php:466
+msgid "Link Redirect blocked"
+msgstr "Redirección bloqueada"
+
+#: src/Admin/Redirect_Domain_Approval.php:35
+#: src/Admin/Redirect_Domain_Approval.php:55
+msgid "You are not allowed to approve domains."
+msgstr "No tienes permisos para aprobar dominios."
+
+#: src/Admin/Redirect_Domain_Approval.php:42
+#: src/Admin/Redirect_Domain_Approval.php:62
+msgid "Invalid domain or status."
+msgstr "Dominio o estado no válido."
+
+#: src/Admin/Redirect_Domain_Approval.php:45
+#: src/Admin/Redirect_Domain_Approval.php:65
+msgid "Failed to update the settings!"
+msgstr "No se han podido actualizar los ajustes."
+
+#: src/Admin/Redirect_Domain_Approval.php:82
+#, php-format
+msgid "%s domain needs a decision"
+msgid_plural "%s domains need a decision"
+msgstr[0] "%s dominio pendiente de revisión"
+msgstr[1] "%s dominios pendientes de revisión"
+
+#: src/Admin/TinyMCE.php:40
+msgid "Click Counter Shortcode"
+msgstr "Shortcode del contador de clics"
+
+#: src/Admin/TinyMCE.php:41
+msgid "Select file"
+msgstr "Seleccionar archivo"
+
+#: src/Admin/TinyMCE.php:42
+msgid "Find file for download shortcode"
+msgstr "Buscar un archivo para el shortcode de descarga"
+
+#: src/Admin/TinyMCE.php:43
+msgid "Select from media"
+msgstr "Seleccionar de la biblioteca de medios"
+
+#: src/Admin/TinyMCE.php:44
+msgid "Click counter shortcode insertion"
+msgstr "Insertar el shortcode del contador de clics"
+
+#: src/Admin/TinyMCE.php:45
+msgid "Insert shortcode"
+msgstr "Insertar shortcode"
+
+#: src/Admin/TinyMCE.php:46
+msgid "Link title (not required)"
+msgstr "Título del enlace (opcional)"
+
+#: src/Admin/TinyMCE.php:47
+msgid "Download file URL"
+msgstr "URL del archivo de descarga"
+
+#: src/Admin/Admin.php:64
+msgid "Statistics"
+msgstr "Estadísticas"
+
+#: src/Admin/Admin_Page.php:82
+msgid "Settings reseted to defaults"
+msgstr "Se han restaurado los ajustes por defecto."
+
+#: src/Admin/Admin_Page.php:95
+msgid "Selected objects deleted"
+msgstr "Se han borrado los elementos seleccionados."
+
+#: src/Admin/Admin_Page.php:96 src/Admin/Admin_Page.php:109
+msgid "Nothing was deleted!"
+msgstr "No se ha borrado nada."
+
+#: src/Admin/Admin_Page.php:123
+msgid "Settings updated."
+msgstr "Ajustes actualizados."
+
+#: src/Admin/Admin_Page.php:124
+msgid "Error: Failed to update the settings!"
+msgstr "Error: No se han podido actualizar los ajustes."
+
+#: src/Admin/Admin_Page.php:153
+msgid "Link updated!"
+msgstr "Enlace actualizado."
+
+#: src/Admin/Admin_Page.php:154
+msgid "Failed to update link!"
+msgstr "No se ha podido actualizar el enlace."
+
+#: templates/blocked-redirect.php:80
+msgid "If you trust this link, open it manually."
+msgstr "Si confías en este enlace, ábrelo manualmente."
+
+#: templates/blocked-redirect.php:81
+msgid ""
+"This site blocks automatic redirects to this address so you can check the "
+"link before continuing."
+msgstr "Este sitio bloquea la redirección automática a esta dirección para que puedas comprobar el enlace antes de continuar."

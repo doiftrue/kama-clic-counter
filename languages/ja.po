@@ -1,0 +1,592 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Kama Click Counter\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-13 01:23+0500\n"
+"PO-Revision-Date: 2026-12-13 01:23+0500\n"
+"Last-Translator: \n"
+"Language-Team: ja\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: admin/pages/_options.php:18
+msgid ""
+"Downloads template. This code replaces the shortcode <code>[download "
+"url=\"URL\"]</code> in content:"
+msgstr "ダウンロード用テンプレート。本文中のショートコード <code>[download url=\"URL\"]</code> を次のコードで置き換えます。"
+
+#: admin/pages/_options.php:44
+msgid "hide link URL with link ID. Works only for download block."
+msgstr "リンク先の URL をリンク ID で隠す。ダウンロードブロックでのみ有効です。"
+
+#: admin/pages/_options.php:49
+msgid "html class of the link of witch clicks we want to consider."
+msgstr "クリック数を集計するリンクの HTML クラス。"
+
+#: admin/pages/_options.php:51
+msgid ""
+"Clicks on links with the same code <code>&lt;a class=&quot;count&quot; "
+"href=&quot;#&quot;&gt;link text&lt;/a&gt;</code> will be considered. Leave "
+"the field in order to disable this option - it save little server resourses."
+msgstr "<code>&lt;a class=&quot;count&quot; href=&quot;#&quot;&gt;link text&lt;/a&gt;</code> のようなリンクのクリック数を集計します。空欄にすると集計が無効になり、サーバーの負荷が少し軽くなります。"
+
+#: admin/pages/_options.php:55
+msgid "How to display statistics for the links in content?"
+msgstr "本文中のリンクの統計をどのように表示しますか？"
+
+#: admin/pages/_options.php:57
+msgid "don't show"
+msgstr "表示しない"
+
+#: admin/pages/_options.php:58
+msgid "in the title attribute"
+msgstr "title 属性内"
+
+#: admin/pages/_options.php:59
+msgid "as text after link"
+msgstr "リンクの後にテキストで表示"
+
+#: admin/pages/_options.php:62
+msgid "Disable this option and save 1 database query for each link!"
+msgstr "無効にすると、リンクごとにデータベースへの問い合わせを1回減らせます。"
+
+#: admin/pages/_options.php:66
+msgid "Exclude filter"
+msgstr "除外フィルター"
+
+#: admin/pages/_options.php:69
+msgid ""
+"If URL contain defined here substring, click on it will NOT BE count. "
+"Separate with comma or new line."
+msgstr "ここで指定した文字列を含む URL のクリックは集計しません。複数の文字列は半角カンマまたは改行で区切ってください。"
+
+#: admin/pages/_options.php:71
+msgid ""
+"Substring starting and ending with / becomes regular expression, ex: /"
+"^[0-9]+/."
+msgstr "前後を / で囲むと正規表現になります。例：/^[0-9]+/"
+
+#: admin/pages/_options.php:79
+msgid ""
+"distinguish clicks on the same links, but from different posts. Uncheck in "
+"order to count clicks in different posts in one place."
+msgstr "同じリンクのクリック数を投稿ごとに集計します。チェックを外すとすべての投稿のクリック数を合算します。"
+
+#: admin/pages/_options.php:87
+msgid "enable WordPress widget?"
+msgstr "WordPress ウィジェットを有効にする"
+
+#: admin/pages/_options.php:95
+msgid "show link on stat in Admin Bar"
+msgstr "管理バーに統計へのリンクを表示"
+
+#: admin/pages/_options.php:118
+msgid ""
+"Role names, except 'administrator' which will have access to KCC stat and "
+"links manage."
+msgstr "「administrator」以外で、KCC の統計の閲覧とリンクの管理を許可する権限グループ名。"
+
+#: admin/pages/_options.php:126 admin/pages/_edit-link.php:127
+msgid "Save changes"
+msgstr "変更を保存"
+
+#: admin/pages/_options.php:128
+msgid "Reset to defaults"
+msgstr "初期設定に戻す"
+
+#: admin/pages/_options.php:128
+msgid "Sure to reset settings?"
+msgstr "設定をリセットしますか？"
+
+#: admin/pages/_edit-link.php:22
+msgid "Link not found..."
+msgstr "リンクが見つかりません…"
+
+#: admin/pages/_edit-link.php:44
+msgid "Go back"
+msgstr "戻る"
+
+#: admin/pages/_edit-link.php:57
+msgid "All clicks"
+msgstr "総クリック数"
+
+#: admin/pages/_edit-link.php:62
+#, php-format
+msgid "Current Month clicks — %s per day"
+msgstr "今月のクリック数 — 1日あたり%s回"
+
+#: admin/pages/_edit-link.php:67
+msgid "Previous Month clicks"
+msgstr "先月のクリック数"
+
+#: admin/pages/_edit-link.php:71
+msgid "Clicks history"
+msgstr "クリック履歴"
+
+#: admin/pages/_edit-link.php:74
+msgid "File size"
+msgstr "ファイルサイズ"
+
+#: admin/pages/_edit-link.php:77
+msgid "File name"
+msgstr "ファイル名"
+
+#: admin/pages/_edit-link.php:80
+msgid "File title"
+msgstr "ファイルのタイトル"
+
+#: admin/pages/_edit-link.php:83
+msgid "File description"
+msgstr "ファイルの説明"
+
+#: admin/pages/_edit-link.php:95
+msgid "Link to file"
+msgstr "ファイルへのリンク"
+
+#: admin/pages/_edit-link.php:102
+msgid "Date added"
+msgstr "追加日"
+
+#: admin/pages/_edit-link.php:111
+msgid "Post ID"
+msgstr "投稿 ID"
+
+#: admin/pages/_edit-link.php:130
+msgid "Sure to delete it?"
+msgstr "削除しますか？"
+
+#: admin/pages/_edit-link.php:131 admin/pages/_table.php:175
+msgid "Delete"
+msgstr "削除"
+
+#: admin/pages/_table.php:19 admin/pages/_domains.php:20
+#: admin/pages/_domains.php:37
+msgid "Allowed"
+msgstr "許可"
+
+#: admin/pages/_table.php:20 admin/pages/_domains.php:21
+#: admin/pages/_domains.php:38
+msgid "Denied"
+msgstr "拒否"
+
+#: admin/pages/_table.php:21 admin/pages/_domains.php:19
+#: admin/pages/_domains.php:39
+msgid "Undecided"
+msgstr "未決定"
+
+#: admin/pages/_table.php:68
+msgid "Nothing found."
+msgstr "該当する項目がありません。"
+
+#: admin/pages/_table.php:88
+msgid "Clear out the filter:"
+msgstr "フィルターをクリア："
+
+#: admin/pages/_table.php:90
+msgid "type any part of URL..."
+msgstr "URL の一部を入力…"
+
+#: admin/pages/_table.php:99
+msgid "Here"
+msgstr "こちらへ"
+
+#: admin/pages/_table.php:99
+msgid "There"
+msgstr "あちらへ"
+
+#: admin/pages/_table.php:121
+msgid "Sort"
+msgstr "並べ替え"
+
+#: admin/pages/_table.php:133
+msgid "File"
+msgstr "ファイル"
+
+#: admin/pages/_table.php:134
+msgid "Automatic redirect status"
+msgstr "自動リダイレクトの状態"
+
+#: admin/pages/_table.php:134
+msgid "Redirect"
+msgstr "リダイレクト"
+
+#: admin/pages/_table.php:135
+msgid "Month"
+msgstr "月"
+
+#: admin/pages/_table.php:136
+msgid "Prev M"
+msgstr "先月"
+
+#: admin/pages/_table.php:137 admin/pages/_domains.php:18
+msgid "All"
+msgstr "すべて"
+
+#: admin/pages/_table.php:138
+msgid "History"
+msgstr "履歴"
+
+#: admin/pages/_table.php:139
+msgid "Size"
+msgstr "サイズ"
+
+#: admin/pages/_table.php:141 admin/pages/_table.php:170
+msgid "Post"
+msgstr "投稿"
+
+#: admin/pages/_table.php:143
+msgid "Attach"
+msgstr "添付ファイル"
+
+#: admin/pages/_table.php:144
+msgid "Added"
+msgstr "追加日"
+
+#: admin/pages/_table.php:145
+msgid "Last Click"
+msgstr "最後のクリック"
+
+#: admin/pages/_table.php:165
+msgid "Edit"
+msgstr "編集"
+
+#: admin/pages/_table.php:185
+msgid "Link"
+msgstr "リンク"
+
+#: admin/pages/_table.php:191
+msgid "Find similar"
+msgstr "類似リンクを検索"
+
+#: admin/pages/_table.php:192 admin/pages/_domains.php:110
+msgid "from post"
+msgstr "投稿から"
+
+#: admin/pages/_table.php:200
+msgid "Internal link — automatic redirect is allowed."
+msgstr "内部リンク — 自動リダイレクトは許可されています。"
+
+#: admin/pages/_table.php:208
+msgid "day"
+msgstr "日"
+
+#: admin/pages/_table.php:234
+msgid "yes"
+msgstr "はい"
+
+#: admin/pages/_table.php:240
+msgid "DELETE selected links"
+msgstr "選択したリンクを削除"
+
+#: admin/pages/_admin-menu.php:18
+msgid "Link editing"
+msgstr "リンクの編集"
+
+#: admin/pages/_admin-menu.php:24 src/Admin/Admin.php:63
+msgid "Settings"
+msgstr "設定"
+
+#: admin/pages/_admin-menu.php:34
+msgid "Links List"
+msgstr "リンク一覧"
+
+#: admin/pages/_admin-menu.php:43
+msgid "External Domains"
+msgstr "外部ドメイン"
+
+#: admin/pages/_domains.php:35
+msgid "External link domains and their automatic redirect status."
+msgstr "外部リンクのドメインと自動リダイレクトの状態。"
+
+#: admin/pages/_domains.php:37
+msgid "Visitors go straight to the destination when they click."
+msgstr "クリックするとリンク先に直接移動します。"
+
+#: admin/pages/_domains.php:38
+msgid "Visitors see a warning message and can follow the link manually."
+msgstr "訪問者には注意書きが表示され、手動でリンクを開けます。"
+
+#: admin/pages/_domains.php:39
+msgid ""
+"Choose whether to allow or deny automatic redirects. Until then, visitors "
+"see the same warning as for denied domains."
+msgstr "自動リダイレクトを許可するか拒否するかを選択してください。決定するまでは、拒否したドメインと同じ注意書きが表示されます。"
+
+#: admin/pages/_domains.php:42
+msgid "Details"
+msgstr "詳細"
+
+#: admin/pages/_domains.php:43
+msgid "Security:"
+msgstr "セキュリティ："
+
+#: admin/pages/_domains.php:43
+msgid ""
+"Domain approval helps protect visitors from misleading links. Without it, "
+"someone could create a counter link that starts with your site address but "
+"sends visitors to any other website, including a fake login page or a "
+"harmful site. They could share that link elsewhere without adding it to your "
+"content. Visitors might trust it because they recognize your domain, then be "
+"taken to the other site automatically."
+msgstr "ドメインの承認は、訪問者を紛らわしいリンクから守るのに役立ちます。承認が不要だと、第三者がこのサイトのアドレスで始まり、偽のログインページや有害なサイトなど、任意の外部サイトに転送する計測用リンクを作成できます。このサイトの本文に追加せずに、他の場所でリンクを共有することもできます。訪問者は見覚えのあるドメインを信頼してクリックし、別のサイトに自動転送されるおそれがあります。"
+
+#: admin/pages/_domains.php:44
+msgid ""
+"These settings let you choose which domains visitors can be sent to "
+"automatically. For denied or unreviewed domains, visitors see a warning and "
+"can decide whether to follow the link themselves."
+msgstr "ここでは、訪問者の自動転送を許可するドメインを選択できます。拒否したドメインや未確認のドメインの場合は注意書きが表示され、訪問者自身がリンクを開くかどうかを決められます。"
+
+#: admin/pages/_domains.php:47
+msgid "Domain status"
+msgstr "ドメインの状態"
+
+#: admin/pages/_domains.php:57
+msgid "No domains found for this filter."
+msgstr "この条件に一致するドメインはありません。"
+
+#: admin/pages/_domains.php:69
+msgid "Failed to update the domain. Please try again."
+msgstr "ドメインを更新できませんでした。もう一度お試しください。"
+
+#: admin/pages/_domains.php:77
+msgid "Status"
+msgstr "状態"
+
+#: admin/pages/_domains.php:78
+msgid "Domain"
+msgstr "ドメイン"
+
+#: admin/pages/_domains.php:79
+msgid "Action"
+msgstr "操作"
+
+#: admin/pages/_domains.php:80
+msgid "Used in"
+msgstr "使用箇所"
+
+#: admin/pages/_domains.php:88
+msgid "Allow"
+msgstr "許可"
+
+#: admin/pages/_domains.php:88
+msgid "Deny"
+msgstr "拒否"
+
+#: admin/pages/_domains.php:98
+msgid "No recorded links"
+msgstr "記録されたリンクはありません"
+
+#: admin/pages/_domains.php:113
+msgid "Clicks counted sitewide"
+msgstr "サイト全体でクリック数を集計"
+
+#: admin/pages/_domains.php:115
+msgid "Post not found"
+msgstr "投稿が見つかりません"
+
+#: admin/pages/_domains.php:117
+msgid "No post recorded"
+msgstr "投稿の記録なし"
+
+#: admin/admin-functions.php:10
+msgid "Shortcodes that can be used in template:"
+msgstr "テンプレートで使用できるショートコード："
+
+#: admin/admin-functions.php:11
+msgid "[icon_url] - URL to file icon"
+msgstr "[icon_url] - ファイルアイコンの URL"
+
+#: admin/admin-functions.php:12
+msgid "[link_url] - URL to download"
+msgstr "[link_url] - ダウンロード URL"
+
+#: admin/admin-functions.php:13
+msgid "[link_name]"
+msgstr "[link_name]"
+
+#: admin/admin-functions.php:14
+msgid "[link_title]"
+msgstr "[link_title]"
+
+#: admin/admin-functions.php:15
+msgid "[link_clicks] - number of clicks"
+msgstr "[link_clicks] - クリック数"
+
+#: admin/admin-functions.php:16
+msgid "[file_size]"
+msgstr "[file_size]"
+
+#: admin/admin-functions.php:17
+msgid "[link_date:d.M.Y] - date in \"d.M.Y\"  format"
+msgstr "[link_date:d.M.Y] - 「d.M.Y」形式の日付"
+
+#: admin/admin-functions.php:18
+msgid "[link_description]"
+msgstr "[link_description]"
+
+#: admin/admin-functions.php:19
+msgid "[edit_link] - URL to edit link in admin"
+msgstr "[edit_link] - 管理画面でリンクを編集する URL"
+
+#: src/Widget.php:12
+msgid "KCC: Top Downloads"
+msgstr "KCC: 人気のダウンロード"
+
+#: src/Widget.php:13
+msgid "Kama Click Counter Widget"
+msgstr "Kama Click Counter ウィジェット"
+
+#: src/Widget.php:142
+msgid "Top Downloads"
+msgstr "人気のダウンロード"
+
+#: src/Widget.php:152
+msgid "Title:"
+msgstr "タイトル："
+
+#: src/Widget.php:162
+msgid "how many links to show?"
+msgstr "表示するリンク数"
+
+#: src/Widget.php:168
+msgid "all clicks"
+msgstr "総クリック数"
+
+#: src/Widget.php:169
+msgid "clicks per day"
+msgstr "1日あたりのクリック数"
+
+#: src/Widget.php:170
+msgid "how to sort the result?"
+msgstr "結果の並び順"
+
+#: src/Widget.php:178
+msgid "show links older then this data (ex. 2014-08-09)"
+msgstr "この日付より前のリンクを表示（例：2014-08-09）"
+
+#: src/Widget.php:184
+msgid "display only downloads, but not all links?"
+msgstr "ダウンロードのみ表示"
+
+#: src/Widget.php:189
+msgid "Use URL to post with the link, and not URL of the link "
+msgstr "リンク先の URL の代わりにリンクを含む投稿の URL を使用"
+
+#: src/Widget.php:194
+msgid "Out template:"
+msgstr "出力テンプレート："
+
+#: src/Widget.php:200
+msgid "Template CSS:"
+msgstr "テンプレートの CSS："
+
+#: src/Content_Replacer.php:67 src/Content_Replacer.php:70
+msgid "clicks:"
+msgstr "クリック数："
+
+#: src/Counter.php:424
+msgid "Invalid destination URL: {URL}"
+msgstr "無効なリンク先 URL：{URL}"
+
+#: src/Counter.php:466
+msgid "Link Redirect blocked"
+msgstr "リダイレクトがブロックされました"
+
+#: src/Admin/Redirect_Domain_Approval.php:35
+#: src/Admin/Redirect_Domain_Approval.php:55
+msgid "You are not allowed to approve domains."
+msgstr "ドメインを承認する権限がありません。"
+
+#: src/Admin/Redirect_Domain_Approval.php:42
+#: src/Admin/Redirect_Domain_Approval.php:62
+msgid "Invalid domain or status."
+msgstr "ドメインまたは状態が無効です。"
+
+#: src/Admin/Redirect_Domain_Approval.php:45
+#: src/Admin/Redirect_Domain_Approval.php:65
+msgid "Failed to update the settings!"
+msgstr "設定を更新できませんでした。"
+
+#: src/Admin/Redirect_Domain_Approval.php:82
+#, php-format
+msgid "%s domain needs a decision"
+msgid_plural "%s domains need a decision"
+msgstr[0] "判断が必要なドメインが%s件あります"
+
+#: src/Admin/TinyMCE.php:40
+msgid "Click Counter Shortcode"
+msgstr "クリックカウンターのショートコード"
+
+#: src/Admin/TinyMCE.php:41
+msgid "Select file"
+msgstr "ファイルを選択"
+
+#: src/Admin/TinyMCE.php:42
+msgid "Find file for download shortcode"
+msgstr "ダウンロード用ショートコードのファイルを検索"
+
+#: src/Admin/TinyMCE.php:43
+msgid "Select from media"
+msgstr "メディアライブラリから選択"
+
+#: src/Admin/TinyMCE.php:44
+msgid "Click counter shortcode insertion"
+msgstr "クリックカウンターのショートコードを挿入"
+
+#: src/Admin/TinyMCE.php:45
+msgid "Insert shortcode"
+msgstr "ショートコードを挿入"
+
+#: src/Admin/TinyMCE.php:46
+msgid "Link title (not required)"
+msgstr "リンクのタイトル（任意）"
+
+#: src/Admin/TinyMCE.php:47
+msgid "Download file URL"
+msgstr "ダウンロードファイルの URL"
+
+#: src/Admin/Admin.php:64
+msgid "Statistics"
+msgstr "統計"
+
+#: src/Admin/Admin_Page.php:82
+msgid "Settings reseted to defaults"
+msgstr "設定を初期値に戻しました"
+
+#: src/Admin/Admin_Page.php:95
+msgid "Selected objects deleted"
+msgstr "選択した項目を削除しました"
+
+#: src/Admin/Admin_Page.php:96 src/Admin/Admin_Page.php:109
+msgid "Nothing was deleted!"
+msgstr "削除された項目はありません。"
+
+#: src/Admin/Admin_Page.php:123
+msgid "Settings updated."
+msgstr "設定を更新しました。"
+
+#: src/Admin/Admin_Page.php:124
+msgid "Error: Failed to update the settings!"
+msgstr "エラー：設定を更新できませんでした。"
+
+#: src/Admin/Admin_Page.php:153
+msgid "Link updated!"
+msgstr "リンクを更新しました。"
+
+#: src/Admin/Admin_Page.php:154
+msgid "Failed to update link!"
+msgstr "リンクを更新できませんでした。"
+
+#: templates/blocked-redirect.php:80
+msgid "If you trust this link, open it manually."
+msgstr "信頼できるリンクであれば、手動で開いてください。"
+
+#: templates/blocked-redirect.php:81
+msgid ""
+"This site blocks automatic redirects to this address so you can check the "
+"link before continuing."
+msgstr "このサイトでは、移動する前にリンク先を確認できるよう、このアドレスへの自動転送を停止しています。"

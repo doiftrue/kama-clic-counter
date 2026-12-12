@@ -20,3 +20,4 @@
 *.png   binary
 *.webp  binary
 *.avif  binary
+*.mo    binary

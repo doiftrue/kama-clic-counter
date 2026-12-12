@@ -28,3 +28,9 @@ i18n_update_po:
 i18n_make_mo_php:
 	$(call php_run, wp i18n make-mo   "$(LANGUAGES_DIR)"  "$(LANGUAGES_DIR)/build")
 	$(call php_run, wp i18n make-php  "$(LANGUAGES_DIR)"  "$(LANGUAGES_DIR)/build")
+	cd languages/build && for po in ../*.po; do \
+		locale=$$(basename "$$po" .po); \
+		for ext in mo l10n.php; do \
+			mv "$$locale.$$ext" "kama-clic-counter-$$locale.$$ext" || exit 1; \
+		done; \
+	done

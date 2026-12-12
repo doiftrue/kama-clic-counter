@@ -9,300 +9,256 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2025-10-26T08:11:08+05:00\n"
 "PO-Revision-Date: 2025-10-26T08:11:08+05:00\n"
-"Language: \n"
+"Language: ru_RU\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-msgid "Allowed redirect domains"
-msgstr "Разрешённые домены для переходов"
-
-msgid "One external domain per line, without scheme, path or port. Subdomains need separate approval. The configured site domain is always allowed. Unapproved destinations show a warning with a manual link; clicks are still counted. Only HTTP and HTTPS are allowed. Approval applies to the domain regardless of port."
-msgstr "Один внешний домен на строку, без протокола, пути и порта. Поддомены разрешаются отдельно. Домен из настроенного адреса сайта разрешён всегда. Для неодобренных адресов показывается предупреждение со ссылкой для ручного перехода; клики учитываются. Допускаются только HTTP и HTTPS. Разрешение действует для домена независимо от порта."
-
-msgid "Approval permits every path on a domain. Review shorteners, shared hosting and sites that can redirect visitors elsewhere carefully. Existing domains are never approved automatically."
-msgstr "Разрешение действует на все пути домена. Внимательно проверяйте сокращатели ссылок, общедоступные хостинги и сайты, перенаправляющие посетителей дальше. Существующие домены не разрешаются автоматически."
-
-msgid "External destinations to review"
-msgstr "Внешние назначения для проверки"
-
-msgid "Found in saved content, plugin settings and existing statistics. Up to three examples per domain are shown. These are candidates, not trusted destinations. Correct or remove unwanted links at their source; deleting a statistics entry does not remove a link from content. Links supplied dynamically by themes or other plugins may need domains added manually."
-msgstr "Найдено в сохранённом контенте, настройках плагина и существующей статистике. Показано до трёх примеров на домен. Найденные назначения ещё не считаются доверенными. Исправляйте или удаляйте ненужные ссылки в источнике: удаление записи статистики не удаляет ссылку из контента. Домены ссылок, динамически создаваемых темой или другими плагинами, может потребоваться добавить вручную."
-
-msgid "No unapproved external destinations found."
-msgstr "Неподтверждённые внешние назначения не найдены."
-
-msgid "Allow all redirects to this domain"
-msgstr "Разрешить все переходы на этот домен"
-
-msgid "This domain is already allowed. Correct the URL scheme or credentials at the source."
-msgstr "Этот домен уже разрешён. Исправьте протокол или данные авторизации в исходной ссылке."
-
-msgid "Kama Click Counter: some external link destinations are blocked until you approve their domains."
-msgstr "Kama Click Counter: некоторые внешние переходы заблокированы до подтверждения доменов."
-
-msgid "Review domains"
-msgstr "Проверить домены"
-
-msgid "This link destination has not been approved yet."
-msgstr "Переход по этой ссылке пока не разрешён."
-
-msgid "Link blocked"
-msgstr "Переход заблокирован"
-
+#: src/Admin/Redirect_Domain_Approval.php:35
+#: src/Admin/Redirect_Domain_Approval.php:55
 msgid "You are not allowed to approve domains."
 msgstr "У вас нет прав для подтверждения доменов."
 
-msgid "Invalid domain."
-msgstr "Некорректный домен."
-
-msgid "You are not allowed to change these settings."
-msgstr "У вас нет прав для изменения этих настроек."
-
-msgid "Enter domain names only, without paths, schemes or ports."
-msgstr "Укажите только имена доменов, без путей, протоколов и портов."
-
-#: admin/pages/_options.php:14
+#: admin/pages/_options.php:18
 msgid "Downloads template. This code replaces the shortcode <code>[download url=\"URL\"]</code> in content:"
 msgstr "Шаблон загрузки. Этот код заменяет шорткод <code>[download url=\"URL\"]</code> в контенте:"
 
-#: admin/pages/_options.php:40
+#: admin/pages/_options.php:44
 msgid "hide link URL with link ID. Works only for download block."
 msgstr "скрывать URL ссылки по ID ссылки. Работает только для блока загрузки."
 
-#: admin/pages/_options.php:45
+#: admin/pages/_options.php:49
 msgid "html class of the link of witch clicks we want to consider."
 msgstr "HTML-класс ссылки, клики по которой нужно учитывать."
 
-#: admin/pages/_options.php:47
+#: admin/pages/_options.php:51
 msgid "Clicks on links with the same code <code>&lt;a class=&quot;count&quot; href=&quot;#&quot;&gt;link text&lt;/a&gt;</code> will be considered. Leave the field in order to disable this option - it save little server resourses."
 msgstr "Будут учитываться клики по ссылкам с таким кодом <code>&lt;a class=&quot;count&quot; href=&quot;#&quot;&gt;link text&lt;/a&gt;</code>. Оставьте поле пустым, чтобы отключить опцию - это немного экономит ресурсы сервера."
 
-#: admin/pages/_options.php:51
+#: admin/pages/_options.php:55
 msgid "How to display statistics for the links in content?"
 msgstr "Как отображать статистику для ссылок в контенте?"
 
-#: admin/pages/_options.php:53
+#: admin/pages/_options.php:57
 msgid "don't show"
 msgstr "не показывать"
 
-#: admin/pages/_options.php:54
+#: admin/pages/_options.php:58
 msgid "in the title attribute"
 msgstr "в атрибуте title"
 
-#: admin/pages/_options.php:55
+#: admin/pages/_options.php:59
 msgid "as text after link"
 msgstr "текстом после ссылки"
 
-#: admin/pages/_options.php:58
+#: admin/pages/_options.php:62
 msgid "Disable this option and save 1 database query for each link!"
 msgstr "Отключите опцию и сэкономьте 1 запрос к БД на каждую ссылку!"
 
-#: admin/pages/_options.php:62
+#: admin/pages/_options.php:66
 msgid "Exclude filter"
 msgstr "Фильтр исключений"
 
-#: admin/pages/_options.php:65
+#: admin/pages/_options.php:69
 msgid "If URL contain defined here substring, click on it will NOT BE count. Separate with comma or new line."
 msgstr "Если URL содержит указанную здесь подстроку, клик по нему НЕ будет засчитан. Разделяйте запятыми или с новой строки."
 
-#: admin/pages/_options.php:67
+#: admin/pages/_options.php:71
 msgid "Substring starting and ending with / becomes regular expression, ex: /^[0-9]+/."
 msgstr "Подстрока, начинающаяся и заканчивающаяся на /, становится регулярным выражением, напр.: /^[0-9]+/."
 
-#: admin/pages/_options.php:75
+#: admin/pages/_options.php:79
 msgid "distinguish clicks on the same links, but from different posts. Uncheck in order to count clicks in different posts in one place."
 msgstr "разделять клики по одинаковым ссылкам из разных записей. Снимите флажок, чтобы считать клики из разных записей вместе."
 
-#: admin/pages/_options.php:83
+#: admin/pages/_options.php:87
 msgid "enable WordPress widget?"
 msgstr "включить виджет WordPress?"
 
-#: admin/pages/_options.php:91
+#: admin/pages/_options.php:95
 msgid "show link on stat in Admin Bar"
 msgstr "показать ссылку на статистику в Admin Bar"
 
-#: admin/pages/_options.php:114
+#: admin/pages/_options.php:118
 msgid "Role names, except 'administrator' which will have access to KCC stat and links manage."
 msgstr "Роли, кроме 'administrator', которые получат доступ к статистике KCC и управлению ссылками."
 
-#: admin/pages/_options.php:122
-#: admin/pages/_edit-link.php:120
+#: admin/pages/_options.php:126
+#: admin/pages/_edit-link.php:127
 msgid "Save changes"
 msgstr "Сохранить изменения"
 
-#: admin/pages/_options.php:124
+#: admin/pages/_options.php:128
 msgid "Reset to defaults"
 msgstr "Сбросить по умолчанию"
 
-#: admin/pages/_options.php:124
+#: admin/pages/_options.php:128
 msgid "Sure to reset settings?"
 msgstr "Сбросить настройки?"
 
-#: admin/pages/_edit-link.php:15
+#: admin/pages/_edit-link.php:22
 msgid "Link not found..."
 msgstr "Ссылка не найдена..."
 
-#: admin/pages/_edit-link.php:37
+#: admin/pages/_edit-link.php:44
 msgid "Go back"
 msgstr "Назад"
 
-#: admin/pages/_edit-link.php:50
+#: admin/pages/_edit-link.php:57
 msgid "All clicks"
 msgstr "Все клики"
 
-#: admin/pages/_edit-link.php:55
+#: admin/pages/_edit-link.php:62
 #, php-format
 msgid "Current Month clicks — %s per day"
 msgstr "Клики за текущий месяц - %s в день"
 
-#: admin/pages/_edit-link.php:60
+#: admin/pages/_edit-link.php:67
 msgid "Previous Month clicks"
 msgstr "Клики за прошлый месяц"
 
-#: admin/pages/_edit-link.php:64
+#: admin/pages/_edit-link.php:71
 msgid "Clicks history"
 msgstr "История кликов"
 
-#: admin/pages/_edit-link.php:67
+#: admin/pages/_edit-link.php:74
 msgid "File size"
 msgstr "Размер файла"
 
-#: admin/pages/_edit-link.php:70
+#: admin/pages/_edit-link.php:77
 msgid "File name"
 msgstr "Имя файла"
 
-#: admin/pages/_edit-link.php:73
+#: admin/pages/_edit-link.php:80
 msgid "File title"
 msgstr "Заголовок файла"
 
-#: admin/pages/_edit-link.php:76
+#: admin/pages/_edit-link.php:83
 msgid "File description"
 msgstr "Описание файла"
 
-#: admin/pages/_edit-link.php:88
+#: admin/pages/_edit-link.php:95
 msgid "Link to file"
 msgstr "Ссылка на файл"
 
-#: admin/pages/_edit-link.php:95
+#: admin/pages/_edit-link.php:102
 msgid "Date added"
 msgstr "Дата добавления"
 
-#: admin/pages/_edit-link.php:104
+#: admin/pages/_edit-link.php:111
 msgid "Post ID"
 msgstr "ID записи"
 
-#: admin/pages/_edit-link.php:123
+#: admin/pages/_edit-link.php:130
 msgid "Sure to delete it?"
 msgstr "Точно удалить?"
 
-#: admin/pages/_edit-link.php:124
-#: admin/pages/_table.php:158
+#: admin/pages/_edit-link.php:131
+#: admin/pages/_table.php:175
 msgid "Delete"
 msgstr "Удалить"
 
-#: admin/pages/_table.php:53
+#: admin/pages/_table.php:68
 msgid "Nothing found."
 msgstr "Ничего не найдено."
 
-#: admin/pages/_table.php:73
+#: admin/pages/_table.php:88
 msgid "Clear out the filter:"
 msgstr "Сбросить фильтр:"
 
-#: admin/pages/_table.php:75
+#: admin/pages/_table.php:90
 msgid "type any part of URL..."
 msgstr "введите любую часть URL..."
 
-#: admin/pages/_table.php:84
+#: admin/pages/_table.php:99
 msgid "Here"
 msgstr "Сюда"
 
-#: admin/pages/_table.php:84
+#: admin/pages/_table.php:99
 msgid "There"
 msgstr "Туда"
 
-#: admin/pages/_table.php:106
+#: admin/pages/_table.php:121
 msgid "Sort"
 msgstr "Сортировать"
 
-#: admin/pages/_table.php:118
+#: admin/pages/_table.php:133
 msgid "File"
 msgstr "Файл"
 
-#: admin/pages/_table.php:119
+#: admin/pages/_table.php:135
 msgid "Month"
 msgstr "Месяц"
 
-#: admin/pages/_table.php:120
+#: admin/pages/_table.php:136
 msgid "Prev M"
 msgstr "Прошл. мес."
 
-#: admin/pages/_table.php:121
+#: admin/pages/_table.php:137
+#: admin/pages/_domains.php:18
 msgid "All"
 msgstr "Всего"
 
-#: admin/pages/_table.php:122
+#: admin/pages/_table.php:138
 msgid "History"
 msgstr "История"
 
-#: admin/pages/_table.php:123
+#: admin/pages/_table.php:139
 msgid "Size"
 msgstr "Размер"
 
-#: admin/pages/_table.php:125
-#: admin/pages/_table.php:153
+#: admin/pages/_table.php:141
+#: admin/pages/_table.php:170
 msgid "Post"
 msgstr "Запись"
 
-#: admin/pages/_table.php:127
+#: admin/pages/_table.php:143
 msgid "Attach"
 msgstr "Вложение"
 
-#: admin/pages/_table.php:128
+#: admin/pages/_table.php:144
 msgid "Added"
 msgstr "Добавлено"
 
-#: admin/pages/_table.php:129
+#: admin/pages/_table.php:145
 msgid "Last Click"
 msgstr "Последний клик"
 
-#: admin/pages/_table.php:148
+#: admin/pages/_table.php:165
 msgid "Edit"
 msgstr "Изменить"
 
-#: admin/pages/_table.php:168
+#: admin/pages/_table.php:185
 msgid "Link"
 msgstr "Ссылка"
 
-#: admin/pages/_table.php:174
+#: admin/pages/_table.php:191
 msgid "Find similar"
 msgstr "Найти похожие"
 
-#: admin/pages/_table.php:175
+#: admin/pages/_table.php:192
+#: admin/pages/_domains.php:110
 msgid "from post"
 msgstr "из записи"
 
-#: admin/pages/_table.php:181
+#: admin/pages/_table.php:208
 msgid "day"
 msgstr "день"
 
-#: admin/pages/_table.php:207
+#: admin/pages/_table.php:234
 msgid "yes"
 msgstr "да"
 
-#: admin/pages/_table.php:213
+#: admin/pages/_table.php:240
 msgid "DELETE selected links"
 msgstr "УДАЛИТЬ выбранные ссылки"
 
-#: admin/pages/_admin-menu.php:10
+#: admin/pages/_admin-menu.php:18
 msgid "Link editing"
 msgstr "Редактирование ссылки"
 
-#: admin/pages/_admin-menu.php:17
-#: src/Admin.php:50
+#: admin/pages/_admin-menu.php:24
+#: src/Admin/Admin.php:63
 msgid "Settings"
 msgstr "Настройки"
-
-#: admin/pages/_admin-menu.php:26
-msgid "List"
-msgstr "Список"
 
 #: admin/admin-functions.php:10
 msgid "Shortcodes that can be used in template:"
@@ -344,35 +300,35 @@ msgstr "[link_description]"
 msgid "[edit_link] - URL to edit link in admin"
 msgstr "[edit_link] - URL редактирования ссылки в админке"
 
-#: src/TinyMCE.php:37
+#: src/Admin/TinyMCE.php:40
 msgid "Click Counter Shortcode"
 msgstr "Шорткод счетчика кликов"
 
-#: src/TinyMCE.php:38
+#: src/Admin/TinyMCE.php:41
 msgid "Select file"
 msgstr "Выбрать файл"
 
-#: src/TinyMCE.php:39
+#: src/Admin/TinyMCE.php:42
 msgid "Find file for download shortcode"
 msgstr "Найти файл для шорткода загрузки"
 
-#: src/TinyMCE.php:40
+#: src/Admin/TinyMCE.php:43
 msgid "Select from media"
 msgstr "Выбрать из медиафайлов"
 
-#: src/TinyMCE.php:41
+#: src/Admin/TinyMCE.php:44
 msgid "Click counter shortcode insertion"
 msgstr "Вставка шорткода счетчика кликов"
 
-#: src/TinyMCE.php:42
+#: src/Admin/TinyMCE.php:45
 msgid "Insert shortcode"
 msgstr "Вставить шорткод"
 
-#: src/TinyMCE.php:43
+#: src/Admin/TinyMCE.php:46
 msgid "Link title (not required)"
 msgstr "Заголовок ссылки (необязательно)"
 
-#: src/TinyMCE.php:44
+#: src/Admin/TinyMCE.php:47
 msgid "Download file URL"
 msgstr "URL файла для загрузки"
 
@@ -428,82 +384,196 @@ msgstr "Шаблон вывода:"
 msgid "Template CSS:"
 msgstr "CSS шаблона:"
 
-#: src/Content_Replacer.php:61
-#: src/Content_Replacer.php:64
+#: src/Content_Replacer.php:67
+#: src/Content_Replacer.php:70
 msgid "clicks:"
 msgstr "кликов:"
 
-#: src/Admin.php:51
+#: src/Admin/Admin.php:64
 msgid "Statistics"
 msgstr "Статистика"
 
-#: src/Admin_Page.php:53
+#: src/Admin/Admin_Page.php:82
 msgid "Settings reseted to defaults"
 msgstr "Настройки сброшены к значениям по умолчанию"
 
-#: src/Admin_Page.php:66
+#: src/Admin/Admin_Page.php:95
 msgid "Selected objects deleted"
 msgstr "Выбранные объекты удалены"
 
-#: src/Admin_Page.php:67
-#: src/Admin_Page.php:80
+#: src/Admin/Admin_Page.php:96
+#: src/Admin/Admin_Page.php:109
 msgid "Nothing was deleted!"
 msgstr "Ничего не удалено!"
 
-#: src/Admin_Page.php:93
+#: src/Admin/Admin_Page.php:123
 msgid "Settings updated."
 msgstr "Настройки обновлены."
 
-#: src/Admin_Page.php:94
+#: src/Admin/Admin_Page.php:124
 msgid "Error: Failed to update the settings!"
 msgstr "Ошибка: не удалось обновить настройки!"
 
-#: src/Admin_Page.php:123
+#: src/Admin/Admin_Page.php:153
 msgid "Link updated!"
 msgstr "Ссылка обновлена!"
 
-#: src/Admin_Page.php:124
+#: src/Admin/Admin_Page.php:154
 msgid "Failed to update link!"
 msgstr "Не удалось обновить ссылку!"
 
-msgid "Domains"
-msgstr "Домены"
-
+#: admin/pages/_domains.php:78
 msgid "Domain"
 msgstr "Домен"
 
+#: admin/pages/_domains.php:80
 msgid "Used in"
 msgstr "Где используется"
 
+#: admin/pages/_domains.php:79
 msgid "Action"
 msgstr "Действие"
 
+#: admin/pages/_domains.php:88
 msgid "Allow"
 msgstr "Разрешить"
 
-msgid "Allow selected domains"
-msgstr "Разрешить выбранные домены"
+#: admin/pages/_table.php:19
+#: admin/pages/_domains.php:20
+#: admin/pages/_domains.php:37
+msgid "Allowed"
+msgstr "Разрешено"
 
-msgid "Select all domains on this page"
-msgstr "Выбрать все домены на этой странице"
+#: admin/pages/_table.php:20
+#: admin/pages/_domains.php:21
+#: admin/pages/_domains.php:38
+msgid "Denied"
+msgstr "Запрещено"
 
-msgid "Select %s"
-msgstr "Выбрать %s"
+#: admin/pages/_table.php:21
+#: admin/pages/_domains.php:19
+#: admin/pages/_domains.php:39
+msgid "Undecided"
+msgstr "Нет решения"
 
-msgid "About this list"
-msgstr "Об этом списке"
+#: admin/pages/_table.php:134
+msgid "Automatic redirect status"
+msgstr "Статус автоматического перехода"
 
-msgid "Review domains before allowing redirects. Approval permits every path on a domain. Up to three usage examples are shown."
-msgstr "Проверьте домены перед разрешением переходов. Разрешение действует на все пути домена. Показано до трёх примеров использования."
+#: admin/pages/_table.php:134
+msgid "Redirect"
+msgstr "Переход"
 
-msgid "Found in existing click statistics and blocked counter requests. Ordinary URLs in content are not scanned. New domains appear after a redirect through the counter is attempted. Correct or remove unwanted links at their source; deleting a statistics entry does not remove a link from content."
-msgstr "Список составлен из существующей статистики кликов и заблокированных запросов счётчика. Обычные URL в контенте не сканируются. Новые домены появляются после попытки перехода через счётчик. Исправляйте или удаляйте ненужные ссылки в источнике: удаление записи статистики не удаляет ссылку из контента."
+#: admin/pages/_table.php:200
+msgid "Internal link — automatic redirect is allowed."
+msgstr "Внутренняя ссылка — автоматический переход разрешён."
 
-msgid "Blocked counter request"
-msgstr "Заблокированный переход через счётчик"
+#: admin/pages/_admin-menu.php:34
+msgid "Links List"
+msgstr "Список ссылок"
 
-msgid "The automatic redirect has been blocked for security reasons. Check the link below and, if you trust it, follow it manually:"
-msgstr "Автоматический переход заблокирован по соображениям безопасности. Проверьте ссылку ниже и, если вы ей доверяете, перейдите по ней вручную:"
+#: admin/pages/_admin-menu.php:43
+msgid "External Domains"
+msgstr "Внешние домены"
 
-msgid "Invalid link destination."
-msgstr "Некорректный адрес назначения."
+#: admin/pages/_domains.php:35
+msgid "External link domains and their automatic redirect status."
+msgstr "Внешние домены и статус автоматических переходов на них."
+
+#: admin/pages/_domains.php:37
+msgid "Visitors go straight to the destination when they click."
+msgstr "При нажатии на ссылку посетители сразу переходят по указанному адресу."
+
+#: admin/pages/_domains.php:38
+msgid "Visitors see a warning message and can follow the link manually."
+msgstr "Посетители видят предупреждение и могут перейти по ссылке вручную."
+
+#: admin/pages/_domains.php:39
+msgid "Choose whether to allow or deny automatic redirects. Until then, visitors see the same warning as for denied domains."
+msgstr "Разрешите или запретите автоматические переходы. Пока вы не примете решение, посетители будут видеть такое же предупреждение, как и для запрещённых доменов."
+
+#: admin/pages/_domains.php:42
+msgid "Details"
+msgstr "Подробнее"
+
+#: admin/pages/_domains.php:43
+msgid "Security:"
+msgstr "Безопасность:"
+
+#: admin/pages/_domains.php:43
+msgid "Domain approval helps protect visitors from misleading links. Without it, someone could create a counter link that starts with your site address but sends visitors to any other website, including a fake login page or a harmful site. They could share that link elsewhere without adding it to your content. Visitors might trust it because they recognize your domain, then be taken to the other site automatically."
+msgstr "Подтверждение доменов помогает защитить посетителей от обманных ссылок. Без этой проверки кто угодно может создать ссылку счётчика, которая начинается с адреса вашего сайта, но ведёт на любой другой сайт, в том числе на поддельную страницу входа или вредоносный ресурс. Такую ссылку можно распространять где угодно, даже не размещая её на вашем сайте. Посетитель может довериться знакомому домену и автоматически попасть на чужой сайт."
+
+#: admin/pages/_domains.php:44
+msgid "These settings let you choose which domains visitors can be sent to automatically. For denied or unreviewed domains, visitors see a warning and can decide whether to follow the link themselves."
+msgstr "Здесь вы можете выбрать, на какие домены разрешены автоматические переходы. Если переход запрещён или вы ещё не приняли решение, посетители увидят предупреждение и сами решат, переходить ли по ссылке."
+
+#: admin/pages/_domains.php:47
+msgid "Domain status"
+msgstr "Статус домена"
+
+#: admin/pages/_domains.php:57
+msgid "No domains found for this filter."
+msgstr "По этому фильтру домены не найдены."
+
+#: admin/pages/_domains.php:69
+msgid "Failed to update the domain. Please try again."
+msgstr "Не удалось обновить статус домена. Попробуйте ещё раз."
+
+#: admin/pages/_domains.php:77
+msgid "Status"
+msgstr "Статус"
+
+#: admin/pages/_domains.php:88
+msgid "Deny"
+msgstr "Запретить"
+
+#: admin/pages/_domains.php:98
+msgid "No recorded links"
+msgstr "Нет сохранённых ссылок"
+
+#: admin/pages/_domains.php:113
+msgid "Clicks counted sitewide"
+msgstr "Клики учитываются по всему сайту"
+
+#: admin/pages/_domains.php:115
+msgid "Post not found"
+msgstr "Запись не найдена"
+
+#: admin/pages/_domains.php:117
+msgid "No post recorded"
+msgstr "Запись не указана"
+
+#: src/Counter.php:424
+msgid "Invalid destination URL: {URL}"
+msgstr "Некорректный адрес назначения: {URL}"
+
+#: src/Counter.php:466
+msgid "Link Redirect blocked"
+msgstr "Автоматический переход заблокирован"
+
+#: src/Admin/Redirect_Domain_Approval.php:42
+#: src/Admin/Redirect_Domain_Approval.php:62
+msgid "Invalid domain or status."
+msgstr "Некорректный домен или статус."
+
+#: src/Admin/Redirect_Domain_Approval.php:45
+#: src/Admin/Redirect_Domain_Approval.php:65
+msgid "Failed to update the settings!"
+msgstr "Не удалось обновить настройки!"
+
+#: src/Admin/Redirect_Domain_Approval.php:82
+#, php-format
+msgid "%s domain needs a decision"
+msgid_plural "%s domains need a decision"
+msgstr[0] "Нужно принять решение по %s домену"
+msgstr[1] "Нужно принять решение по %s доменам"
+msgstr[2] "Нужно принять решение по %s доменам"
+
+#: templates/blocked-redirect.php:80
+msgid "If you trust this link, open it manually."
+msgstr "Если вы доверяете этой ссылке, откройте её вручную."
+
+#: templates/blocked-redirect.php:81
+msgid "This site blocks automatic redirects to this address so you can check the link before continuing."
+msgstr "Автоматический переход по этому адресу заблокирован, чтобы вы могли сначала проверить ссылку."

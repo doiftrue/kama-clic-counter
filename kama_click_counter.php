@@ -4,7 +4,7 @@
  * Description: Counts clicks on any link across the entire site. Creates a beautiful file download block in post content using the shortcode `[download url="any file URL"]`. Includes a widget for top clicks/downloads.
  *
  * Text Domain: kama-clic-counter
- * Domain Path: /languages
+ * Domain Path: /languages/build
  *
  * Author: Kama
  * Author URI: https://wp-kama.com
