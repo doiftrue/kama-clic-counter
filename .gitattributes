@@ -4,6 +4,7 @@
 /tests/                export-ignore
 /vendor/               export-ignore
 /node_modules/         export-ignore
+/AGENTS/               export-ignore
 /Makefile              export-ignore
 */make-pot.sh          export-ignore
 /composer.json         export-ignore

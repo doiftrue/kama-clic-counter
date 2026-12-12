@@ -1,6 +1,6 @@
 === Kama Click Counter ===
 Stable tag: trunk
-Tested up to: 6.8.1
+Tested up to: 7.2
 Contributors: Tkama
 Tags: analytics, statistics, count clicks, counter
 License: GPLv2 or later
@@ -14,6 +14,8 @@ Count clicks on any link across the site. Creates a beautiful file download bloc
 
 With this plugin, you can gather statistics on clicks for file downloads or any other link across the site.
 
+**Upgrading to 4.2.0?** Go to Settings > Click Counter > External Domains and allow the domains you trust. This also applies to links you added before the update. Until you approve a domain, visitors following a counter link will see the destination and can open it manually.
+
 To insert a file download block, use the `[download url="any file URL"]` shortcode.
 
 The plugin does not include additional tools for uploading files. All files must be uploaded using the standard WordPress media uploader. The URLs are then used to create the download block.
@@ -26,6 +28,18 @@ Additionally, the plugin includes:
 
 
 == Frequently Asked Questions ==
+
+= How do automatic redirects work? =
+
+Counter links start with your site's address. To help visitors see where a link leads, the plugin redirects them automatically only to your site's own domain or to an external domain you have approved.
+
+Under Settings > Click Counter > External Domains, review the examples in the Used in column. You can open the destination and, when available, the post where the link appears. Choose Allow to enable automatic redirects or Deny to keep the manual step. You can change your decision later.
+
+Each subdomain needs its own approval. A decision applies to all ports on that domain. The plugin counts the click before showing the destination, so a recorded click does not confirm that the visitor continued to the external site.
+
+= Can I customize the manual redirect page? =
+
+Use the `kcc_blocked_redirect_template` filter to change the HTML. It receives the rendered HTML, the destination URL and the counter object.
 
 = How can I customize the download block with CSS? =
 
@@ -43,6 +57,19 @@ You can customize CSS styles on the plugin options page. Alternatively, you can 
 
 
 == Changelog ==
+
+= 4.2.0 =
+- CHG: Automatic redirects to external domains now require approval, including for existing counter links. Visitors can open the destination manually for denied or undecided domains.
+- NEW: Review external domains in Settings > Click Counter. Filter by status, allow or deny redirects, and see how many domains still need a decision.
+- NEW: The Used in column shows up to three example links per domain, with links to source posts when available. It also identifies sitewide counts and missing post references.
+- NEW: The links list shows the automatic redirect status for each destination.
+- NEW: Customize the manual redirect page with the `kcc_blocked_redirect_template` filter.
+- NEW: Added Brazilian Portuguese, French, German, Japanese and Spanish translations. Completed the Russian translation.
+- IMP: Validate HTTP and HTTPS destinations before counting clicks and normalize internationalized domain names for review.
+- IMP: Use the WordPress HTTP API with URL safety checks to retrieve remote file sizes.
+- IMP: Cache domain usage examples and remove saved domain rules on uninstall.
+- FIX: Corrected translation file names and the language directory so WordPress can load bundled translations.
+- CHG: Plugin services now use a dependency injection container. The `plugin()` helper is deprecated and the service properties have been removed.
 
 = 4.1.1 =
 - FIX: Minor bugfix on options update.

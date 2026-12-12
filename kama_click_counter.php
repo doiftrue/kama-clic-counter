@@ -13,7 +13,7 @@
  * Requires PHP: 7.4
  * Requires at least: 5.9
  *
- * Version: 4.1.1
+ * Version: 4.2.0
  */
 
 namespace KamaClickCounter;
