@@ -37,8 +37,8 @@
 	code{ overflow-wrap:anywhere; }
 }
 .kcc-domain-status--allowed{ color:#008a20; }
-.kcc-domain-status--denied{ color:#946000; }
-.kcc-domain-status--pending{ color:#b32d2e; }
+.kcc-domain-status--denied{ color:#b32d2e; }
+.kcc-domain-status--pending{ color:#946000; }
 .kcc-domain-sources{ max-height:10em; overflow-y:auto; }
 .kcc-domain-url{ opacity:.5;
 	&:hover{ opacity:1; }

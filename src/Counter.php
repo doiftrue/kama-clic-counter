@@ -600,7 +600,6 @@ class Counter {
 	 * @return string Eg: `136.6 KB` or empty string if no size determined.
 	 */
 	private static function file_size( string $url ): string {
-		//$url = urlencode( $url );
 		$size = null;
 
 		// direct. considers WP subfolder install
@@ -616,15 +615,21 @@ class Counter {
 			$size = @ filesize( $file );
 		}
 
-		// curl enabled
-		if( ! $size && function_exists( 'curl_version' ) ){
-			$size = self::curl_get_file_size( $url );
-		}
+		if( ! $size ){
+			if( str_starts_with( $url, '//' ) ){
+				$url = "https:$url";
+			}
 
-		// get_headers
-		if( ! $size && function_exists( 'get_headers' ) ){
-			$headers = get_headers( $url, true );
-			$size = $headers['Content-Length'] ?? 0;
+			$response = wp_remote_head( $url, [
+				'redirection'        => 5,
+				'reject_unsafe_urls' => true,
+			] );
+
+			if( 200 !== wp_remote_retrieve_response_code( $response ) ){
+				return '';
+			}
+
+			$size = wp_remote_retrieve_header( $response, 'content-length' );
 		}
 
 		$size = (int) $size;
@@ -640,45 +645,6 @@ class Counter {
 		}
 
 		return sprintf( '%.1f %s', floor( (float) $size * 10 ) / 10, $type[ $i ] );
-	}
-
-	/**
-	 * Returns the size of a file without downloading it.
-	 *
-	 * @param string $url  The location of the remote file to download. Cannot be null or empty.
-	 *
-	 * @return int The size of the file referenced by $url, or 0 if the size could not be determined.
-	 */
-	private static function curl_get_file_size( string $url ): int {
-		// $url cannot be without the http protocol
-		if( preg_match( '~^//~', $url ) ){
-			$url = "http:$url";
-		}
-
-		$curl = curl_init( $url );
-
-		// Issue a HEAD request and follow any redirects.
-		curl_setopt( $curl, CURLOPT_NOBODY, true );
-		curl_setopt( $curl, CURLOPT_HEADER, true );
-		curl_setopt( $curl, CURLOPT_RETURNTRANSFER, true );
-		curl_setopt( $curl, CURLOPT_FOLLOWLOCATION, true );
-		curl_setopt( $curl, CURLOPT_USERAGENT, $_SERVER['HTTP_USER_AGENT'] );
-
-		$data = curl_exec( $curl );
-		curl_close( $curl );
-
-		if( ! $data ){
-			return 0;
-		}
-
-		// http://en.wikipedia.org/wiki/List_of_HTTP_status_codes
-		// 200 - this is the right status code.
-		// Don't forget that a reply may contain 301 redirects, so we are looking for the part of the reply with status 200.
-		if( preg_match( "/HTTP\/1\.[01] (200).*Content-Length: (\d+)/s", $data, $match ) ){
-			return (int) $match[2]; // Content-Length
-		}
-
-		return 0;
 	}
 
 	/**

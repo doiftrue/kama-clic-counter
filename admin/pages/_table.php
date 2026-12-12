@@ -13,6 +13,14 @@ defined( 'ABSPATH' ) || exit;
 
 global $wpdb;
 
+$policy = container()->get( Redirect_Policy::class );
+$home_domain = Helpers::get_home_domain();
+$redirect_statuses = [
+	'allowed' => __( 'Allowed', 'kama-clic-counter' ),
+	'denied' => __( 'Denied', 'kama-clic-counter' ),
+	'pending' => __( 'Undecided', 'kama-clic-counter' ),
+];
+
 // sanitize values
 $_sortcols = [
 	'link_name',
@@ -123,6 +131,7 @@ if( ! empty( $found_rows ) && $found_rows > $limit ){
 			<td class="check-column" style='width:30px;'><input type="checkbox"/></td>
 			<th style='width:30px;'><!--img --></th>
 			<th><?= _kcc_head_text( __( 'File', 'kama-clic-counter' ), 'link_name' ) ?></th>
+			<th title="<?= esc_attr__( 'Automatic redirect status', 'kama-clic-counter' ) ?>"><?= esc_html__( 'Redirect', 'kama-clic-counter' ) ?></th>
 			<th><?= _kcc_head_text( __( 'Month', 'kama-clic-counter' ), 'clicks_in_month' ) ?></th>
 			<th><?= _kcc_head_text( __( 'Prev M', 'kama-clic-counter' ), 'clicks_prev_month' ) ?></th>
 			<th><?= _kcc_head_text( __( 'All', 'kama-clic-counter' ), 'link_clicks' ) ?></th>
@@ -144,6 +153,7 @@ if( ! empty( $found_rows ) && $found_rows > $limit ){
 		foreach( $links as $link ){
 			/** @var Link_Item $link */
 			$alt = ( ++$i % 2 ) ? 'class="alternate"' : '';
+			$domain = $policy->get_url_domain( $link->link_url );
 
 			$is_link_in_post   = ( $options->in_post && $link->in_post );
 			$in_post           = $is_link_in_post ? get_post( $link->in_post ) : 0;
@@ -183,6 +193,16 @@ if( ! empty( $found_rows ) && $found_rows > $limit ){
 					<div class='row-actions'>
 						<?= implode( ' | ', $row_actions ) ?>
 					</div>
+				</td>
+
+				<td>
+					<?php if( $domain === $home_domain ){ ?>
+						<span title="<?= esc_attr__( 'Internal link — automatic redirect is allowed.', 'kama-clic-counter' ) ?>">—</span>
+					<?php } else {
+						$status = $domain ? $policy->domain_status( $domain ) : 'denied';
+						?>
+						<span class="kcc-domain-status--<?= esc_attr( $status ) ?>"><?= esc_html( $redirect_statuses[ $status ] ) ?></span>
+					<?php } ?>
 				</td>
 
 				<td><?= $link->clicks_in_month ?><br><?= Helpers::calc_clicks_per_day( $link ) ?> <small>/<?= __( 'day', 'kama-clic-counter' ) ?></small></td>
