@@ -19,7 +19,7 @@ class Redirect_Domain_Review {
 	}
 
 
-	private const CACHE_KEY = 'kcc_domain_review_v6';
+	private const CACHE_KEY = 'kcc_domain_review_v7';
 
 	public function init(): void {
 		add_action( 'updated_option', [ $this, '_option_updated' ], 10, 1 );
@@ -82,31 +82,31 @@ class Redirect_Domain_Review {
 		}
 
 		$pending = [];
-		$policy = $this->policy;
-		$collect = function( string $url, array $source ) use ( & $pending, $policy ): void {
-			$url = html_entity_decode( $url, ENT_QUOTES, 'UTF-8' );
-			$host = $policy->get_url_domain( $url );
-			if( ! $host || $host === Helpers::get_home_domain() ){
-				return;
-			}
-
-			if(
-				! in_array( $url, array_column( $pending[ $host ] ?? [], 'url' ), true )
-				&&
-				count( $pending[ $host ] ?? [] ) < 3
-			){
-				$pending[ $host ][] = [ 'url' => $url ] + $source;
-			}
-		};
-
 		$last_id = 0;
 		do {
 			$links = $wpdb->get_results( $wpdb->prepare(
-				"SELECT link_id, link_url FROM $wpdb->kcc_clicks WHERE link_id > %d ORDER BY link_id LIMIT 200", $last_id
+				"SELECT link_id, link_url, in_post FROM $wpdb->kcc_clicks WHERE link_id > %d ORDER BY link_id LIMIT 200", $last_id
 			) );
+
 			foreach( $links as $link ){
 				$last_id = (int) $link->link_id;
-				$collect( $link->link_url, [ 'label' => '#' . $link->link_id, 'link_id' => $link->link_id ] );
+				$url = html_entity_decode( $link->link_url, ENT_QUOTES, 'UTF-8' );
+				$host = $this->policy->get_url_domain( $url );
+				if( ! $host || $host === Helpers::get_home_domain() || count( $pending[ $host ] ?? [] ) >= 3 ){
+					continue;
+				}
+
+				$source = [
+					'url'     => $this->policy->absolute_url( $url ),
+					'link_id' => $last_id,
+					'post_id' => (int) $link->in_post,
+				];
+				foreach( $pending[ $host ] ?? [] as $existing ){
+					if( $existing['url'] === $source['url'] && $existing['post_id'] === $source['post_id'] ){
+						continue 2;
+					}
+				}
+				$pending[ $host ][] = $source;
 			}
 		} while( count( $links ) === 200 );
 

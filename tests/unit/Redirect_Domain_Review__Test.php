@@ -69,18 +69,22 @@ class Redirect_Domain_Review__Test extends KCCTestCase {
 					return [ (object) [ 'ID' => 1, 'post_title' => 'Documentation', 'post_content' => '<code>http://yousite.com/IMAGE_URL.jpg</code>' ] ];
 				}
 				return [
-					(object) [ 'link_id' => 1, 'link_url' => '//downloads.example/file.zip' ],
-					(object) [ 'link_id' => 2, 'link_url' => '//kcc.loc/local.zip' ],
-					(object) [ 'link_id' => 4, 'link_url' => 'http://1' ],
-					(object) [ 'link_id' => 5, 'link_url' => 'ftp://files.example/file.zip' ],
-					(object) [ 'link_id' => 6, 'link_url' => 'https://customport.example:8443/file.zip' ],
-					(object) [ 'link_id' => 3, 'link_url' => 'https://trusted.example:8443/file.zip' ],
+					(object) [ 'in_post' => 0, 'link_id' => 1, 'link_url' => '//downloads.example/file.zip' ],
+					(object) [ 'in_post' => 42, 'link_id' => 7, 'link_url' => '//downloads.example/file.zip' ],
+					(object) [ 'in_post' => 0, 'link_id' => 2, 'link_url' => '//kcc.loc/local.zip' ],
+					(object) [ 'in_post' => 0, 'link_id' => 4, 'link_url' => 'http://1' ],
+					(object) [ 'in_post' => 0, 'link_id' => 5, 'link_url' => 'ftp://files.example/file.zip' ],
+					(object) [ 'in_post' => 0, 'link_id' => 6, 'link_url' => 'https://customport.example:8443/file.zip' ],
+					(object) [ 'in_post' => 0, 'link_id' => 3, 'link_url' => 'https://trusted.example:8443/file.zip' ],
 				];
 			}
 		};
 		try {
 			$this->assertSame( [ 'customport.example' ], array_keys( ( $container->get( Redirect_Domain_Review::class ) )->pending() ) );
-			$this->assertSame( [ 'customport.example', 'downloads.example', 'saved.example', 'trusted.example' ], array_keys( $container->get( Redirect_Domain_Review::class )->all() ) );
+			$domains = $container->get( Redirect_Domain_Review::class )->all();
+			$this->assertSame( [ 'customport.example', 'downloads.example', 'saved.example', 'trusted.example' ], array_keys( $domains ) );
+			$this->assertSame( [ 0, 42 ], array_column( $domains['downloads.example'], 'post_id' ) );
+			$this->assertSame( 'http://downloads.example/file.zip', $domains['downloads.example'][1]['url'] );
 		}
 		finally {
 			$GLOBALS['wpdb'] = $old_wpdb;
@@ -92,7 +96,7 @@ class Redirect_Domain_Review__Test extends KCCTestCase {
 	 * @covers Redirect_Domain_Review::clear_cache
 	 */
 	public function test__option_updated__invalidates_review(): void {
-		\WP_Mock::userFunction( 'delete_transient', [ 'args' => [ 'kcc_domain_review_v6' ], 'times' => 1 ] );
+		\WP_Mock::userFunction( 'delete_transient', [ 'args' => [ 'kcc_domain_review_v7' ], 'times' => 1 ] );
 		$review = new Redirect_Domain_Review( $this->createMock( Options::class ), $this->createMock( Redirect_Policy::class ) );
 		$review->_option_updated( Options::DOMAIN_RULES_OPTION );
 		$review->_option_updated( 'home' );

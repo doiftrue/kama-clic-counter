@@ -94,20 +94,29 @@ $pending_domains = array_slice( $pending_domains, ( $domain_page - 1 ) * 50, 50,
 						<?php } ?>
 					</td>
 					<td>
-					<ul class="kcc-domain-sources" tabindex="0">
+					<?php if( ! $sources ){ ?>
+						<?= esc_html__( 'No recorded links', 'kama-clic-counter' ) ?>
+					<?php } ?>
+					<ul class="kcc-domain-sources">
 					<?php foreach( $sources as $source ) {
-						$edit_url = ! empty( $source['post_id'] ) ? get_edit_post_link( $source['post_id'] ) : '';
-						if( ! empty( $source['link_id'] ) ){
-							$edit_url = $admin->admin_page_url( [ 'edit_link' => $source['link_id'] ] );
-						}
+						$edit_url = $admin->admin_page_url( [ 'edit_link' => $source['link_id'] ] );
+						$in_post = $options->in_post && $source['post_id'] ? get_post( $source['post_id'] ) : null;
 						?>
 						<li>
-							<?php if( $edit_url ) { ?>
-								<a href="<?= esc_url( $edit_url ) ?>" target="_blank" rel="noopener"><?= esc_html( $source['label'] ) ?></a>
-							<?php } else { ?>
-								<?= esc_html( $source['label'] ) ?>
-							<?php } ?>
-							<code class="kcc-domain-url"><?= esc_html( $source['url'] ) ?></code>
+							<a class="kcc-domain-url" href="<?= esc_url( $source['url'] ) ?>" target="_blank" rel="noopener noreferrer"><?= esc_html( $source['url'] ) ?></a>
+							<div class="kcc-domain-meta">
+								<a href="<?= esc_url( $edit_url ) ?>" target="_blank" rel="noopener">#<?= (int) $source['link_id'] ?></a> ·
+								<?php if( $in_post ){ ?>
+									<?= esc_html__( 'from post', 'kama-clic-counter' ) ?>
+									<a href="<?= esc_url( get_permalink( $in_post ) ) ?>" target="_blank" rel="noopener"><?= esc_html( $in_post->post_title ?: '#' . $in_post->ID ) ?></a>
+								<?php } elseif( ! $options->in_post ){ ?>
+									<?= esc_html__( 'Clicks counted sitewide', 'kama-clic-counter' ) ?>
+								<?php } elseif( $source['post_id'] ){ ?>
+									<?= esc_html__( 'Post not found', 'kama-clic-counter' ) ?>
+								<?php } else { ?>
+									<?= esc_html__( 'No post recorded', 'kama-clic-counter' ) ?>
+								<?php } ?>
+							</div>
 						</li>
 					<?php } ?>
 					</ul>
